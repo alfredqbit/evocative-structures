@@ -1,0 +1,1632 @@
+\errorcontextlines=50
+%  LaTeX support: latex@mdpi.com
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+%=================================================================
+\documentclass[entropy,article,submit,oneauthor]{Definitions/mdpi}
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+%\externaleditor{Firstname Lastname} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{ } 
+\daterevised{ } % Comment out if no revised date
+\dateaccepted{ } 
+\datepublished{ } 
+%\datecorrected{} % For corrected papers: "Corrected: XXX" date in the original paper.
+%\dateretracted{} % For retracted papers: "Retracted: XXX" date in the original paper.
+%\doinum{} % Used for some special journals, like molbank
+%\pdfoutput=1 % Uncommented for upload to arXiv.org
+%\CorrStatement{yes}  % For updates
+%\longauthorlist{yes} % For many authors that exceed the left citation part
+%\IsAssociation{yes} % For association journals
+%=================================================================
+% Commands of this manuscript. No package is added to those of the class. Every name carries the
+% prefix "es", so that none can coincide with a command, length or counter of the class or of a
+% package the class loads.
+\newcommand{\esKto}{\rightsquigarrow}
+\newcommand{\esSubStoch}{\mathsf{SubStoch}}
+\newcommand{\esSMag}{\mathsf{SMag}}
+\newcommand{\esAsm}{\mathsf{Asm}}
+\newcommand{\esD}{\mathcal{D}}
+\newcommand{\esX}{\mathbb{X}}
+\newcommand{\esY}{\mathbb{Y}}
+\newcommand{\esZZ}{\mathbb{Z}}
+\newcommand{\esU}{\mathbb{U}}
+\newcommand{\esMM}{\mathbb{M}}
+\newcommand{\esN}{\mathbb{N}}
+\newcommand{\esSupp}{\operatorname{supp}}
+\newcommand{\esRep}{\operatorname{Rep}}
+\newcommand{\esEv}{\operatorname{Ev}}
+\newcommand{\esTV}{\operatorname{TV}}
+\newcommand{\esVit}{\operatorname{vit}}
+\newcommand{\esKL}{D_{\mathrm{KL}}}
+\newcommand{\esE}{\mathbb{E}}
+\newcommand{\esQ}{\mathsf{q}}
+\newcommand{\esTag}[1]{\textup{\textsc{\small[#1]}}}
+\newcommand{\esCode}[1]{\texttt{#1}}
+\newcommand{\esCalC}{\mathcal{C}}
+\newcommand{\esRel}{\mathsf{Rel}}
+\newcommand{\esTrop}{\mathsf{Trop}}
+\newcommand{\esMat}{\mathsf{Mat}}
+\newcommand{\esStr}{\mathsf{Str}}
+\newcommand{\esCPm}{\mathsf{CP}}
+\newcommand{\esFix}{\operatorname{Fix}}
+\newcommand{\esCl}{\operatorname{cl}}
+\newcommand{\esCpy}{\mathrm{copy}}
+\newcommand{\esId}{\mathrm{id}}
+
+% DOI of the Zenodo deposit: reserve it on the Zenodo draft and replace the placeholder here (one place only).
+\newcommand{\zenodoDOI}{10.5281/zenodo.24659981}
+
+%-----------------------------------------------------------------
+% Statement numbering. As the class is distributed, every environment has a counter of its own
+% (Theorem 1, Proposition 1, Lemma 1, ...), and that is what this file gives. To number all
+% statements on one counter within the subsections of the Results section instead (Theorem 3.2.2,
+% Example 3.2.5, ...), change "false" to "true" in the next line. Statement 3.k.j is then statement
+% (k+2).j of the preprint version, whose numbers the Lean project and the archived code cite.
+% Nothing else in the file depends on it.
+\newif\ifesSectionNumbers \esSectionNumbersfalse
+\ifesSectionNumbers
+  \ifcsname c@theorem\endcsname
+    \newcommand{\esRedeclare}[1]{%
+      \expandafter\let\csname #1\endcsname\relax
+      \expandafter\let\csname end#1\endcsname\relax
+      \expandafter\let\csname c@#1\endcsname\relax
+      \newtheorem{#1}[theorem]{#1}}
+    \esRedeclare{Lemma}\esRedeclare{Corollary}\esRedeclare{Proposition}
+    \esRedeclare{Definition}\esRedeclare{Example}\esRedeclare{Remark}
+    \counterwithin{theorem}{subsection}
+  \fi
+\fi
+
+%=================================================================
+% Full title of the paper (Capitalized)
+\Title{Evocative Structures: Reflexive Stochastic Magmas as an Informational Baseline for Evolutionary and Life Processes, Cognition and Mathematics}
+
+% Author Orchid ID: enter ID or remove command
+\newcommand{\orcidauthorA}{0000-0002-9086-0172} % Add \orcidA{} behind the author's name
+
+% Authors, for the paper (add full first names)
+\Author{A. Sep\'{u}lveda-Jim\'{e}nez \textsuperscript{1}\ \textsuperscript{2} \ \orcidA{0000-0002-9086-0172}}
+
+% MDPI internal command: Authors, for metadata in PDF
+\AuthorNames{A. Sep\'{u}lveda-Jim\'{e}nez}
+
+% Affiliations / Addresses (Add [1] after \address if there is only one affiliation.)
+\address{%
+	\textsuperscript{1} \quad National University, San Diego, CA, USA; a.sepulveda8902@student.nu.edu\\
+	\textsuperscript{2} \quad QDR Labs; alfred.sepulveda@qdrlabs.com}
+	
+
+% Contact information of the corresponding author
+\corres{Correspondence: a.sepulveda8902@student.nu.edu}
+
+% Abstract (Do not insert blank lines, i.e. \\)
+\abstract{Evolutionary and Life processes, cognition and mathematics share an information-theoretic skeleton: expressions act on expressions, interaction can fail, laws are named from inside, and names cost nats. We formalize it as a category of \emph{stochastic magmas}: countable sets with a substochastic binary interaction. Language models motivate the definition. Costs are logarithmic: simulation defects, an evocation distance that reduces to the R\'enyi divergence of order infinity, and description lengths. We prove a lattice theorem for self-maintaining organizations, which realize every finite lattice and, when finite and living, contain a catalytic cycle; a decomposition of stationary populations into a well-founded and a vital part; stochastic diagonal and recursion theorems, which make mortality necessary for universality; an exact identity between log-loss regret and logarithmic selective load; and universal objects in which a completion costs its prefix complexity minus the a priori complexity of the prompt, up to a constant. Life is the narrowest of three levels of evolutionary process; in the single-peak model inherited information persists exactly when the selective advantage exceeds the copying defect, both in nats. Finite instances pass 110 numerical checks, the core is formalized in Lean~4, and four hypotheses about trained models are proposed.}
+
+% Keywords
+\keyword{stochastic magma; algorithmic probability; R\'enyi divergence; Lawvere metric; Markov category; autocatalytic set; natural selection; diagonal argument; large language model; origin of life}
+
+\MSC{18M35; 68Q30; 94A17; 92B05; 92D15; 60J80; 06F07}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+% cleveref names (the class asks for these after \begin{document})
+\crefname{section}{Section}{Sections}\crefname{subsection}{Section}{Sections}\crefname{subsubsection}{Section}{Sections}
+\crefname{appendix}{Appendix}{Appendices}\crefname{subappendix}{Appendix}{Appendices}
+\crefname{table}{Table}{Tables}\crefname{figure}{Figure}{Figures}\crefname{equation}{Equation}{Equations}
+\crefname{theorem}{Theorem}{Theorems}\crefname{proposition}{Proposition}{Propositions}
+\crefname{lemma}{Lemma}{Lemmas}\crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}\crefname{example}{Example}{Examples}\crefname{remark}{Remark}{Remarks}
+\emergencystretch=3em
+\newpage
+\tableofcontents
+\newpage
+\section{Introduction}\label{sec:intro}
+
+Information theory already supplies a unit of account in each of the three domains of the title. A predictor pays for a wrong model in excess code length, a population pays for adaptation in selective deaths, and a derivation is paid for by the negative logarithm of its probability. This paper gives the three accounts one object and one scale. All its quantities are logarithmic and measured in nats: the defect of a simulation, which is a subadditive cost on kernels; the evocation distance between two models, which on probability measures is the R\'enyi divergence of order $\infty$ and which bounds cumulative log-loss regret; the selective load of a population, which satisfies the same identity as that regret; and the cost of a completion in the universal mixture, which is a difference of two description lengths.
+
+A domain that houses life, cognition and mathematics at once needs objects with five features: descriptions and the things described are entities of the same kind; interaction is lawful, uncertain, and can fail; the laws of interaction can be named from inside; names can be recovered from behaviour; and there is a common unit of account. Large language models are the first artefacts that exhibit all five in one mathematical object, a probability kernel on a free monoid. The construction below abstracts that object.
+
+\paragraph{The construction in brief}
+\begin{itemize}
+\item \textbf{Objects.} A stochastic magma $\esX=(X,\alpha)$: a countable set with a substochastic kernel $\alpha\colon X\otimes X\esKto X$. Read $x\cdot y$ as ``$x$ acting on $y$''; missing mass is failure, death or divergence (\cref{sec:magmas}).
+\item \textbf{Morphisms.} Simulations: total kernels that are homomorphisms up to a factor $e^{-c}$. The least such $c$ is a subadditive norm, so magmas form a normed category, with a Lawvere metric on objects taken over embeddings.
+\item \textbf{Three readings.} The same $\alpha$ read over the Boolean, probability and tropical semirings gives possibility (logic), frequency (population dynamics, inference) and cost (complexity). Global tempering of weights interpolates between the last two.
+\item \textbf{Organizations.} Fixed points of the production operators of a magma (\cref{sec:org}). Proof, metabolism and circular belief are three fixed-point types of one operator.
+\item \textbf{Reflexivity.} Kernels on $X$ are named by elements of $X$ (\cref{sec:refl}). One diagonal argument gives quines, evolvable replicators, incompleteness and limits of self-knowledge.
+\item \textbf{Evocation.} A process is named by its own samples, as a prompt evokes a behaviour; the price of the name bounds regret (\cref{sec:evoc}). The same identity, on a logarithmic scale, bounds the selective load of a population.
+\item \textbf{Evolution.} An evolutionary process is a reproduction kernel on types, with fitness as its mass and heredity as a defect in nats. Life is its narrowest level: replicators that copy themselves inside a living organization (\cref{sec:evolution}).
+\item \textbf{Universal objects.} $\esU$ (universal probabilistic machine) contains an isomorphic copy of every computable magma; $\esMM$ (Solomonoff--Levin mixture) simulates every one at a uniform cost and evokes every computable process. An \emph{evocative structure} is a magma with both properties in graded form; $\esMM$ is the ideal instance, and that trained language models approximate it within a finite context is an empirical thesis (\cref{sec:house,sec:tests}).
+\item \textbf{Generality.} The base category, the arity and the semiring are parameters. \Cref{sec:general} restates the theory over a base (relations, costs, measurable kernels, quantum operations with classical names), for signatures with several operations, and for readings in any continuous semiring.
+\end{itemize}
+
+
+\subsection{What Language Models Contribute}\label{sec:llm}
+
+Six mathematical objects, new as realized artefacts, drive the construction.
+
+\begin{enumerate}[label=\textbf{O\arabic*.}, leftmargin=2.6em]
+\item \textbf{A self-indexed kernel.} An autoregressive model is a semimeasure $\pi$ on $\Sigma^*$. Currying on prefixes turns it into a family of text-to-text kernels indexed by its own inputs: $p\mapsto\bigl(y\mapsto\text{law of the completion of }p\,y\bigr)$. One object is a set of expressions, a law of interaction and a naming scheme for laws.
+\item \textbf{Samples as names.} In-context learning: a sequence of samples from a process makes the model continue as that process. The idealization is a Bayes mixture, for which this is a theorem, and trained sequence models approximate such mixtures \cite{Ort19,GM24}. Before these models, universal mixtures existed only as non-computable limits.
+\item \textbf{Graded entailment.} Texts form a category enriched in $[0,1]$ with $\hom(x,y)=\pi(y\mid x)$ when $y$ extends $x$; its copresheaves carry distributional semantics \cite{BTV21}. In $-\log$ coordinates this is a directed metric with tropical structure \cite{GV24}, whose magnitude sums Tsallis entropies of next-token laws \cite{BV25}.
+\item \textbf{Temperature.} A one-parameter deformation of the semiring in which weights are read, from probability to cost. Sampling temperature in a deployed model renormalizes at every token and is a different operation (\cref{sec:magmas}).
+\item \textbf{Linear coordinates on meaning.} The residual stream of a transformer trained on a hidden-state process carries a linear image of the belief-state (predictive-state) geometry of that process \cite{Shai24}, and factorizes it by interacting agent \cite{Ehr26}.
+\item \textbf{One object type across the three domains.} The same kind of kernel models genomes \cite{Nguyen24}, formal proof search \cite{Hubert25} and dialogue, and populations of texts interacting through a model already show self-replicators and attractors \cite{Stenzel24,Perez24,Cohen24}.
+\end{enumerate}
+
+\noindent These objects motivate the definitions; they are not their subject. The theorems below concern stochastic magmas, semimeasures and the universal mixture. Statements about trained models, which have a finite context and are Bayes mixtures only approximately, are marked \esTag{E} (the labels are defined in \cref{sec:labels}) and are collected as hypotheses in \cref{sec:tests}.
+
+\subsection{Organization of the Paper}
+\Cref{sec:methods} states the methods: the status labels attached to every statement, the numerical verification, the formalization in Lean and the use of generative artificial intelligence. \Cref{sec:results} contains the results, from stochastic magmas to the common house, where evolutionary processes appear with life as their narrowest level. \Cref{sec:tests} states hypotheses about trained models. \Cref{sec:assess} discusses antecedents, weaknesses and open problems, and \cref{sec:concl} concludes.
+
+\section{Materials and Methods}\label{sec:methods}
+This is a theoretical paper: its materials are definitions and proofs. This section states how the statements are labelled, how they were checked, and how the work was produced.
+
+\subsection{Status Labels}\label{sec:labels}
+Each statement carries a tag. \esTag{P}: proved here. \esTag{S}: standard, reference given. \esTag{C}: conjecture or open. \esTag{E}: empirical thesis. \esTag{N}: finite instances checked by the accompanying script (\cref{app:checks}); the tag certifies the instances tested, and a statement about countable carriers rests on its proof alone. The statements that are also formalized in Lean~4 are listed in \cref{app:lean}. Bibliographic data were checked against publisher, arXiv or library records in November 2026.
+
+\subsection{Numerical Verification}\label{sec:numerics}
+A Python script, which requires only \esCode{numpy}, tests every statement tagged \esTag{N} on finite instances. It performs 110 checks: 34 are exact (exhaustive, or in integer or rational arithmetic), 74 are floating-point identities or inequalities on seeded random instances, and 2 are seeded Monte Carlo simulations. The seed is fixed, each tolerance is written at its check, and the script exits with a non-zero status if a check fails. \Cref{app:checks} describes the kinds of check and the data-generating rules, records the checks that failed on their first run together with the corrections they caused, and reproduces the complete output.
+
+\subsection{Formal Verification}\label{sec:formal}
+The statements that are order-theoretic or equational are formalized in Lean~4 (version 4.24.0) with Mathlib (tag \esCode{v4.24.0}): seven modules and 84 theorems, with no \esCode{sorry} and no axiom beyond \esCode{propext}, \esCode{Quot.sound} and \esCode{Classical.choice}. \Cref{app:lean} lists, statement by statement, what is covered. Nothing that involves measures, logarithms, computability or quantum operations is formalized.
+
+\subsection{Use of Generative Artificial Intelligence}\label{sec:genai}
+The Claude Anthropic Fable 5.2 LLM, was used throughout this work at the direction of the author: for the first drafts and revisions and the extension to evolutionary processes (\cref{sec:evolution}). The author posed the research question and its requirements, definitions, theorems, propositions, and lemmmas and their proofs, chose among the alternatives the model proposed, directed each revision and reviewed the results; one revision answered a critical review of an earlier draft (see the Acknowledgments). The model wrote the verification script and the Lean formalization, checked the bibliographic records, and drafted some of the text. Output of a language model can be wrong in ways that read well. Every statement tagged \esTag{N} is tested by the script of \cref{sec:numerics}; the statements listed in \cref{app:lean} are checked by the Lean kernel; the failures of the checks and the corrections they caused are recorded in \cref{app:checks}; and the statements that rest on a written proof alone are identifiable by their tags. The author reviewed the output and takes full responsibility for the content.
+
+
+\subsection{Code Availability}
+The verification script, its output, the code of \cref{fig:one} and the Lean project are archived at \url{https://10.5281/zenodo.24663883} (see the Data Availability Statement).
+
+\section{Results}\label{sec:results}
+The results are arranged from the definitions to the common house: stochastic magmas (\cref{sec:magmas}), organizations and populations (\cref{sec:org}), reflexivity (\cref{sec:refl}), evocation (\cref{sec:evoc}), the general theory over a base (\cref{sec:general}), and the house, where evolutionary processes appear with life as their narrowest level (\cref{sec:house}).
+
+\subsection{Stochastic Magmas}\label{sec:magmas}
+
+\subsubsection{Base Category}
+$\esSubStoch$ has countable sets as objects; a morphism $f\colon X\esKto Y$ is a matrix $f(y\mid x)\ge 0$ with $\sum_y f(y\mid x)\le 1$. Composition is matrix product, $\otimes$ is the product of sets and kernels, and every object has a copy map $x\mapsto\delta_{(x,x)}$ and a discard map. Hom-sets are ordered pointwise and all operations are monotone. A kernel is \emph{total} if its rows sum to $1$ and \emph{deterministic} if it is total and $\{0,1\}$-valued. $\esD(X)$ denotes subdistributions on $X$, $\esD_1(X)$ probability distributions, $\|\mu\|$ the mass and $f_*\mu=f\circ\mu$ the pushforward. This is the Kleisli category of the subdistribution monad, the basic partial Markov category \cite{DR23,DRS25,Fri20,CJ19}. All definitions below make sense in any poset-enriched copy-discard category, and \cref{sec:general} makes this precise; until then proofs are written for $\esSubStoch$.
+
+\subsubsection{Objects and Readings}
+\begin{Definition}\label[definition]{def:magma}
+A \emph{stochastic magma} is a pair $\esX=(X,\alpha)$ with $X$ countable and $\alpha\colon X\otimes X\esKto X$. Write $x\cdot y:=\alpha(\,\cdot\mid x,y)\in\esD(X)$; $x$ is the \emph{operator} and $y$ the \emph{operand}; $\|x\cdot y\|$ is the \emph{viability} of the pair. $\esX$ is total, deterministic or commutative if $\alpha$ is. The interaction lifts to
+\[
+\mu\star\nu:=\alpha_*(\mu\otimes\nu)\quad(\mu,\nu\in\esD(X)),\qquad
+S\cdot T:=\bigcup_{x\in S,\,y\in T}\esSupp(x\cdot y)\quad(S,T\subseteq X),
+\]
+and has costs $c(z\mid x,y):=-\ln\alpha(z\mid x,y)\in[0,\infty]$.
+\end{Definition}
+
+$(\ell^1(X),\star)$ is a nonassociative Banach algebra with $\|\mu\star\nu\|\le\|\mu\|\|\nu\|$, and $\esD(X)$ is the positive part of its unit ball; for a commutative total magma it is an algebra with genetic realization in the sense of Etherington and Lyubich, and $\mu\mapsto\mu\star\mu$ is a quadratic stochastic operator \cite{Eth39,Lyu92}.
+
+\paragraph{Three readings} \emph{Boolean}: $(\mathcal P(X),\cdot)$, what can be produced. \emph{Probability}: $(\esD(X),\star)$, how often. \emph{Tropical}: for a food set $F$, iterate $d(z)\leftarrow\min\bigl(\iota_F(z),\min_{x,y}[d(x)+d(y)+c(z\mid x,y)]\bigr)$ from $d\equiv\infty$, with $\iota_F=0$ on $F$ and $\infty$ elsewhere; the limit $d_F(z)$ is the least cost of a derivation tree of $z$ from $F$. With free reuse of intermediates (derivation graphs in place of trees) the same reading gives an assembly index in the sense of \cite{Sharma23}. The readings are related by two maps. The support map is a homomorphism, $\esSupp(\mu\star\nu)=\esSupp\mu\cdot\esSupp\nu$ \esTag{P, N}. The tempered magma $\alpha^{\beta}$ ($\beta\ge1$, entrywise power) has derivation-tree weight sums $W_\beta(z)$ with $-\tfrac1\beta\ln W_\beta(z)\to d_F(z)$ as $\beta\to\infty$ whenever the sums are finite, by the Laplace principle (Maslov dequantization) \esTag{S, N}; \cref{cor:readings} gives the exact form. This tempering is global: a derivation is weighted by the $\beta$-th power of its whole weight. Sampling temperature in an autoregressive model is tokenwise: it replaces each conditional $\pi(a\mid u)$ by $\pi(a\mid u)^\beta/\sum_b\pi(b\mid u)^\beta$ and so renormalizes at every prefix. The conditionals of the globally tempered law carry in addition the lookahead factors $\sum_w\pi(w\mid ua)^\beta$, and the two laws agree only when these do not depend on $a$ \esTag{N}. Only the global form is a change of semiring.
+
+\begin{table}[H]
+\caption{Standard structures as stochastic magmas.}\label{tab:examples}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\toprule
+Magma & Expressions $X$ & Interaction $x\cdot y$ \\
+\midrule
+Language model & texts $\Sigma^*$ & law of the completion of $x\,y$ up to the end marker (prefix magma, \cref{def:prefix}) \\
+Combinatory algebra & codes & $\varphi_x(y)$ when defined (deterministic, partial) \\
+Artificial chemistry & $\lambda$-terms, tapes & normal form of $(x)y$; execution of the concatenated tape \cite{FB94,Mathis24,AyA24} \\
+Hilbert system & formulas & $z$ if $x=(y\to z)$, undefined otherwise (modus ponens) \\
+Reaction network & multisets $\esN[S]$ & one reaction event in the mixture $x+y$ (prefix magma on a commutative monoid) \\
+Mendelian genetics & genotypes & offspring law of parents $x,y$, times viability (commutative) \\
+Inference and selection & beliefs $\sqcup$ data & posterior $b|_d$ with mass $b(d)$: mass is evidence, or mean fitness \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+\subsubsection{Morphisms}
+\begin{Definition}\label[definition]{def:sim}
+A \emph{simulation of cost} $c\in[0,\infty)$ from $\esX=(X,\alpha)$ to $\esY=(Y,\beta)$ is a total kernel $f\colon X\esKto Y$ with
+\[
+e^{-c}\,f\circ\alpha\ \le\ \beta\circ(f\otimes f).
+\]
+The \emph{defect} $|f|\in[0,\infty]$ of a total kernel $f$ is the least such $c$; it is attained, because the inequality is closed in $c$, and it is $\infty$ if no $c$ works. A \emph{simulation} is a total kernel of finite defect. A \emph{homomorphism} is a deterministic $f$ with $f_*(x\cdot x')=f(x)\cdot f(x')$; an \emph{embedding} is an injective homomorphism.
+\end{Definition}
+The target can do, on encoded operands, everything the source does, with at least the fraction $e^{-c}$ of the probability.
+
+\begin{Proposition}[the normed category \esTag{P, N}]\label[proposition]{prop:cat}
+(i) $|\esId|=0$ and $|g\circ f|\le|g|+|f|$. Hence stochastic magmas with simulations as arrows form a category $\esSMag$ with a subadditive norm, a normed category in the sense of \cite{Law73,Gra07}, and
+\[
+d(\esX,\esY):=\inf\{|f|:\ f\colon\esX\to\esY\text{ an injective deterministic simulation}\}
+\]
+is a Lawvere metric on objects. (ii) $(X\times Y,\alpha\otimes\beta)$ is a symmetric monoidal product on $\esSMag$, with $|f\otimes f'|\le|f|+|f'|$. (iii) The disjoint union with no cross interactions is a coproduct in $\esSMag$, with $|[f,g]|=\max(|f|,|g|)$; the empty magma is initial; and the one-point total magma is terminal, the unique arrow into it having defect $0$.
+\end{Proposition}
+\begin{proof}
+(i) If $c=|f|$ and $c'=|g|$ then $e^{-c-c'}gf\alpha\le e^{-c'}g\beta(f\otimes f)\le\gamma(g\otimes g)(f\otimes f)=\gamma(gf\otimes gf)$ by monotonicity of composition. (ii) Tensor the two inequalities. (iii) A total kernel out of $X\sqcup Y$ is a pair of total kernels, and mixed pairs impose the vacuous constraint $0\le\cdots$. There is exactly one total kernel into a one-point set, and $f\alpha\le1$.
+\end{proof}
+The arrows are kernels, not pairs of a kernel and a cost: a cost certificate attached to an arrow would give one kernel several names and destroy these universal properties. The restriction to injective deterministic maps in $d$ matters. Among all total kernels every constant map onto an idempotent element has defect $0$, and among all kernels the zero kernel does (\cref{prop:normed}).
+
+\begin{Lemma}[transport \esTag{P, N}]\label[lemma]{lem:transport}
+Let $f\colon\esX\to\esY$ be a deterministic simulation. Then $f(S\cdot T)\subseteq f(S)\cdot f(T)$. Consequently preimages of closed sets ($T\cdot T\subseteq T$) are closed and images of self-maintaining sets ($S\subseteq S\cdot S$) are self-maintaining. With food sets related by $f(F_X)\subseteq F_Y$ the same holds for $\Pi_F$-closed and $\Pi_F$-self-maintaining sets.
+\end{Lemma}
+\begin{proof}
+Finite defect gives $\esSupp f_*(x\cdot x')\subseteq\esSupp\bigl(f(x)\cdot f(x')\bigr)$. If $T$ is closed and $x,x'\in f^{-1}T$ then $f(\esSupp(x\cdot x'))\subseteq T$. If $S\subseteq S\cdot S$ then $f(S)\subseteq f(S\cdot S)\subseteq f(S)\cdot f(S)$.
+\end{proof}
+Closure is contravariant and self-maintenance is covariant: logic pulls back along interpretations, life pushes forward.
+
+\subsection{Organizations}\label{sec:org}
+
+Fix a magma $\esX$ and a food set $F\subseteq X$.
+
+\begin{Definition}\label[definition]{def:org}
+Let $G_F(C,M):=F\cup(C\cdot M)$ for sets $C$ of operators and $M$ of operands, and
+\[
+\Pi_F(S):=G_F(S,S),\qquad \Phi_F(C):=\mu M.\,G_F(C,M),
+\]
+the least $M$ with $M=F\cup C\cdot M$. An \emph{organization} is a fixed point of $\Pi_F$ (closed, $\Pi_F(S)\subseteq S$, and self-maintaining, $S\subseteq\Pi_F(S)$). A \emph{grounded organization} is a fixed point of $\Phi_F$: every member is built from food in finitely many steps, by operators that are themselves members. $S_0:=\mu S.\,\Pi_F(S)$ is the \emph{abiotic closure}. An organization $S$ is \emph{inert} if $S=S_0$; its \emph{biotic} elements are those of $S\setminus S_0$; it is \emph{living} (in the Boolean reading) if it is grounded and not inert.
+\end{Definition}
+
+\begin{Theorem}[organization lattices \esTag{P, N}]\label[theorem]{thm:lattice}
+(i) The organizations and the grounded organizations each form a complete lattice under inclusion. (ii) Every grounded organization is an organization. (iii) Both lattices have least element $S_0$, the set of elements with a finite derivation tree from $F$. (iv) The greatest grounded organization is $\nu C.\,\mu M.\,G_F(C,M)\subseteq\nu S.\,\Pi_F(S)$.
+\end{Theorem}
+\begin{proof}
+(i) $\Pi_F$ and $\Phi_F$ are monotone on $\mathcal P(X)$; apply Knaster--Tarski \cite{Tar55}. (ii) If $C=\Phi_F(C)$ then $C$ is a solution of $M=F\cup C\cdot M$, so $C=F\cup C\cdot C$. (iii) $\Pi_F$ is finitary, so $S_0=\bigcup_n\Pi_F^n(\emptyset)$. Let $S_0'$ be the least fixed point of $\Phi_F$. By (ii) $S_0\subseteq S_0'$. Conversely $F\cup S_0\cdot S_0\subseteq S_0$ makes $S_0$ a pre-fixed point of $M\mapsto F\cup S_0\cdot M$, so $\Phi_F(S_0)\subseteq S_0$ and $S_0'\subseteq S_0$. (iv) follows from (i) and (ii).
+\end{proof}
+
+\begin{Remark}[three fixed-point types]\label[remark]{rem:types}
+$\mu\mu$: $S_0$, support by finite derivation only. In the Hilbert-system magma with $F$ the axioms, $S_0$ is the set of theorems (\cref{prop:theories}). $\nu\mu$: circular support among operators, well-founded support for operands. This is the dictum that organisms are closed to efficient causation and open to material causation \cite{Ros91}, as a formula. In reaction systems with explicit catalysis the maximal RAF set of Hordijk and Steel is computed by this alternation \cite{HS04,Lou23} (\cref{prop:raf}). Fixed points of $\Pi_F$ are organizations in the sense of Fontana and Buss \cite{FB94}; chemical organization theory refines self-maintenance by a stoichiometric condition \cite{DS07}. $\nu\nu$: circular support for operands as well, as in $p$ supported by $p\to p$ and $p$; excluded from proof by well-foundedness and from chemistry by conservation.
+\end{Remark}
+
+\begin{Proposition}[catalytic cycle \esTag{P, N}]\label[proposition]{prop:cycle}
+Let $C$ be a living organization with biotic set $B=C\setminus S_0$.
+\begin{enumerate}[label=(\roman*)]
+\item Every derivation of a biotic element from $F$ with operators in $C$ uses at least one biotic operator.
+\item If $C$ is finite, there are $b_1,\dots,b_k\in B$, $k\ge1$, such that $b_{i+1}$ is an operator in a derivation of $b_i$ (indices mod $k$).
+\item In general there is such a cycle, or an infinite sequence $b_1,b_2,\dots$ of distinct biotic elements in which $b_{i+1}$ is an operator in a derivation of $b_i$. The second case occurs without the first.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) $\Phi_F(S_0)=S_0$ by \cref{thm:lattice}(iii), so a derivation with all operators in $S_0$ ends in $S_0$. (ii), (iii) Each $b\in B$ lies in $C=\Phi_F(C)$, so it has a derivation, and by (i) a biotic operator $b^{+}$ can be chosen in it. The sequence $b,b^{+},b^{++},\dots$ either repeats a value, and the segment between two occurrences is a cycle, or consists of distinct elements, which is impossible in a finite set. For the last claim let $X=\{f,a_0,a_1,\dots\}$, $F=\{f\}$ and $a_{n+1}\cdot f=a_n$, with no other interactions. Then $S_0=\{f\}$, the whole carrier is a grounded organization, because each $a_n$ is produced from food by the operator $a_{n+1}$, and the dependencies form a ray.
+\end{proof}
+In the finite case this is the catalytic loop underlying hypercycles and autocatalytic sets \cite{ES77,HS04}, obtained from the fixed-point type and finiteness. The infinite ray is invisible to finite computation: every truncation $\{f,a_0,\dots,a_N\}$ has $\{f\}$ as its only grounded organization \esTag{N}.
+
+\begin{Example}[\esTag{N}]\label[example]{ex:boolean}
+\emph{Replicase.} $X=\{f,a\}$, $a\cdot f=a$, $F=\{f\}$. Then $S_0=\{f\}$ and the grounded organizations are $\{f\}$ and $\{f,a\}$. \emph{Rosen's $(M,R)$-system} \cite{Ros91,MLS09}. $X=\{a,b,f,\Phi\}$ with metabolism $f\cdot a=b$, repair $\Phi\cdot b=f$ and replication $b\cdot f=\Phi$, $F=\{a\}$. The grounded organizations are exactly $\{a\}$ and $\{a,b,f,\Phi\}$; the catalytic cycle is $b\leftarrow f\leftarrow\Phi\leftarrow b$ (each element is an operator in the derivation of its predecessor).
+\end{Example}
+
+\begin{Proposition}[every finite lattice is a lattice of grounded organizations \esTag{P, N}]\label[proposition]{prop:realize}
+For every finite lattice $L$ there are a finite magma and a food set whose grounded organizations, ordered by inclusion, form a lattice isomorphic to $L$. Its least element is the inert organization and every other element is living.
+\end{Proposition}
+\begin{proof}
+Let $E$ be the set of join-irreducible elements of $L$. Every element of a finite lattice is the join of the join-irreducibles below it, so the sets $E\cap{\downarrow}x$, $x\in L$, form a closure system on $E$ that is isomorphic to $L$ and contains $\emptyset$. Describe it by finitely many rules $A\to b$ with $\emptyset\neq A=\{a_1,\dots,a_k\}\subseteq E$ and $b\in E$: a set is closed if and only if it contains $b$ whenever it contains $A$. Let $X$ consist of $f$, of the elements of $E$ and of tokens $t^r_1,\dots,t^r_{k-1}$ for each rule $r$, let $F=\{f\}$, and let the interactions be
+\[
+e\cdot f\ni e\quad(e\in E),\qquad a_i\cdot t^r_{i-1}\ni t^r_i\quad(1\le i<k),\qquad a_k\cdot t^r_{k-1}\ni b ,
+\]
+with $t^r_0:=f$. Only elements of $E$ act as operators, so $\Phi_F(C)=\Phi_F(C\cap E)$, and for $A\subseteq E$ the set $\Phi_F(A)$ consists of $f$, of $A$, of the tokens $t^r_i$ with $a_1,\dots,a_i\in A$ and of the conclusions of the rules whose premises lie in $A$. Hence $C$ is a fixed point of $\Phi_F$ if and only if $A=C\cap E$ is closed and $C=\Phi_F(A)$, and $A\mapsto\Phi_F(A)$ is an order isomorphism from the closure system onto the grounded organizations. The least of them is $\Phi_F(\emptyset)=\{f\}=S_0$.
+\end{proof}
+The lattice of grounded organizations therefore carries no information beyond being a lattice; it need not be modular or distributive \esTag{N}. What remains to be classified are the stationary populations above a given organization (\cref{sec:assess}).
+
+\subsubsection{Populations}
+Let $\alpha$ be total, $\phi\in\esD_1(X)$ with support $F$, and $\lambda\in(0,1)$ the \emph{food fraction}. The generation map on $\esD_1(X)$,
+\[
+\Psi(\mu):=\lambda\,\phi+(1-\lambda)\,\mu\star\mu ,
+\]
+replaces each individual by a fresh food item with probability $\lambda$ and otherwise by the product of an operator and an operand drawn independently from the current population. A fixed point in $\esD_1(X)$ is a \emph{stationary population}.
+
+\begin{Theorem}[well-founded and vital parts \esTag{P, N}]\label[theorem]{thm:vital}
+Let $X$ be finite and $\alpha$ total.
+\begin{enumerate}[label=(\roman*)]
+\item $\Psi$ has a least fixed point $\mu_0=\sup_n\Psi^n(0)$ in $\esD(X)$, with $\esSupp\mu_0=S_0$ and $\|\mu_0\|=\min\bigl(1,\tfrac{\lambda}{1-\lambda}\bigr)$. $\mu_0(z)$ is the probability that the genealogy of an individual (a tree whose nodes are food leaves with probability $\lambda$ and otherwise have an operator child and an operand child) is finite and evaluates to $z$.
+\item Stationary populations exist. Each satisfies $\mu\ge\mu_0$, and its support is an organization.
+\item If $\lambda\ge\tfrac12$ then $\mu_0$ is the unique stationary population.
+\item If $\lambda<\tfrac12$ then every stationary population is $\mu=\mu_0+\nu$ with $\|\nu\|=\tfrac{1-2\lambda}{1-\lambda}>0$, and the \emph{vital part} $\nu$ solves the food-free equation
+\[
+\nu=(1-\lambda)\bigl(\mu_0\star\nu+\nu\star\mu_0+\nu\star\nu\bigr).
+\]
+\end{enumerate}
+\end{Theorem}
+\begin{proof}
+(i) $\Psi$ is monotone and continuous along increasing sequences on $(\esD(X),\le)$, so $\mu_0$ exists and lies below every fixed point. $\esSupp\Psi(\mu)=F\cup\esSupp\mu\cdot\esSupp\mu$ gives $\esSupp\Psi^n(0)=\Pi_F^n(\emptyset)$. Totality gives $\|\mu\star\mu\|=\|\mu\|^2$, so $m_n=\|\Psi^n(0)\|$ obeys $m_{n+1}=\lambda+(1-\lambda)m_n^2$ and increases to the least root of $(1-\lambda)(m-1)\bigl(m-\tfrac{\lambda}{1-\lambda}\bigr)$. By induction $\Psi^n(0)(z)$ is the probability that the genealogy has height less than $n$ and value $z$. (ii) $\Psi$ is a continuous self-map of the simplex; apply Brouwer. The rest is (i) and the support identity. (iii) $\mu\ge\mu_0$ with equal masses. (iv) Subtract the equations for $\mu$ and $\mu_0$; masses give $\|\nu\|=1-\tfrac{\lambda}{1-\lambda}$.
+\end{proof}
+
+The threshold is the criticality of the genealogy as a branching process, mean offspring $2(1-\lambda)$; for $k$-ary interaction it is $\lambda=1-\tfrac1k$ \esTag{P, N}, and for mixed arities it is mean arity $1$ (\cref{thm:mixed}). The least fixed point is the object studied as termination probability of stochastic grammars and recursive Markov chains \cite{EY09}; here the non-least fixed points, usually discarded, are the ones of interest. The food-free equation is \emph{omne vivum ex vivo}: an individual with an infinite genealogy has a parent with an infinite genealogy. Its linearization at $\nu=0$ has spectral radius $2\lambda$ \esTag{P, N}. The mass of the vital part depends on $\lambda$ alone and not on $\alpha$: it is a property of the dilution regime, and what a kernel contributes is the composition of the two parts (\cref{prop:null}).
+
+\begin{Remark}[numerical caution]\label[remark]{rem:caution}
+On the simplex $\Psi$ preserves mass, but mass $1$ is a repelling fixed point of $m\mapsto\lambda+(1-\lambda)m^2$ when $\lambda<\tfrac12$. An iteration that does not renormalize drifts to $\mu_0$ or diverges, as happened in the first verification run (\cref{app:checks}). For non-total magmas the generation map is $\mu\mapsto\Psi(\mu)/\|\Psi(\mu)\|$, selection enters through the normalizer (mean viability), and the decomposition holds with $\mu_0$ the least fixed point of $\Psi/Z$ at the stationary value $Z$.
+\end{Remark}
+
+\begin{Definition}
+For $\lambda<\tfrac12$ the \emph{vitality} of a stationary population $\mu=\mu_0+\nu$ is
+\[
+\esVit(\mu):=\esTV\bigl(\nu/\|\nu\|,\ \mu_0/\|\mu_0\|\bigr)\in[0,1],
+\]
+where $\esTV(p,r):=\tfrac12\sum_z|p(z)-r(z)|$ is the total variation distance.
+\end{Definition}
+
+\begin{Example}[toy chemostat \esTag{N}, \cref{fig:one}a]\label[example]{ex:toy}
+$X=\{f,a\}$ with $f\cdot y=y$ (inert operator) and $a\cdot y=a$ (replicator), $\phi=\delta_f$. For $\lambda<\tfrac12$ there are two stationary populations: $\delta_f$, with vitality $0$, unstable; and $\bigl(\tfrac{\lambda}{1-\lambda},\tfrac{1-2\lambda}{1-\lambda}\bigr)$, with vitality $1$, stable. From $\delta_f$ the replicator never appears; any seed of it takes over. For $\lambda\ge\tfrac12$ only $\delta_f$ remains: washout.
+\end{Example}
+
+\begin{Proposition}[null model and a lower bound \esTag{P, N}]\label[proposition]{prop:null}
+In the setting of \cref{thm:vital} let $\lambda<\tfrac12$ and $q=\tfrac{\lambda}{1-\lambda}$, and let $\mu=\mu_0+\nu$ be a stationary population.
+\begin{enumerate}[label=(\roman*)]
+\item $\mu=\lambda\,\phi+(1-\lambda)\,\psi$ and $\mu_0=\lambda\,\phi+\lambda q\,\psi_0$, where $\psi:=\mu\star\mu$ is the law of the offspring of two parents drawn from the population and $\psi_0:=\mu_0\star\mu_0/q^2$ is that law when both parents have finite genealogies.
+\item \emph{Null model.} If offspring do not depend on their parents, $\alpha(z\mid x,y)=\psi(z)$ for all $x,y$, then $\psi_0=\psi$, the stationary population is unique, $\nu=(1-q)\,\psi$ and
+\[
+\esVit(\mu)=(1-\lambda)\,\esTV(\psi,\phi).
+\]
+In particular, if offspring are drawn from the food law, $\psi=\phi$, then $\mu=\phi$, $\mu_0=q\,\phi$, $\nu=(1-q)\,\phi$ and the vitality is $0$.
+\item \emph{Lower bound.} $\esVit(\mu)\ge\mu(X\setminus S_0)/(1-q)$.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) Stationarity of $\mu$ and of $\mu_0$, with $\|\mu_0\star\mu_0\|=q^2$ and $(1-\lambda)q^2=\lambda q$. (ii) Here $\mu\star\mu=\|\mu\|^2\psi$ for every $\mu$, so $\Psi$ is constant on $\esD_1(X)$ and $\psi_0=\psi$. By (i), $\nu=(1-\lambda-\lambda q)\,\psi=(1-q)\,\psi$, so $\nu/\|\nu\|=\psi$, while $\mu_0/\|\mu_0\|=(1-\lambda)\,\phi+\lambda\,\psi$. (iii) $\mu_0$ vanishes off $S_0$, so $\nu=\mu$ there, and $\esTV(\nu/\|\nu\|,\mu_0/\|\mu_0\|)\ge\nu(X\setminus S_0)/\|\nu\|$.
+\end{proof}
+Neither a positive survival probability of the genealogy nor a positive vitality indicates organization: a kernel whose offspring are independent of their parents has both, unless its offspring law is the food law. By (i), the vitality of a stationary population departs from the null value $(1-\lambda)\esTV(\psi,\phi)$ of its own offspring law only if $\psi_0\ne\psi$, that is, only if the offspring of parents with finite genealogies differ in law from offspring in general. Mass on biotic elements is one way for this to happen, by (iii). The parent-independent kernel is the null model against which vitality is to be read (\cref{sec:tests}).
+
+\begin{Proposition}[uniqueness and stability above the threshold \esTag{P, N}]\label[proposition]{prop:stable}
+Let $X$ be countable, $\alpha,\beta$ total, $\phi,\phi'\in\esD_1(X)$ and $\lambda>\tfrac12$, and write $\Psi_\alpha$, $\Psi_\beta$ for the generation maps of $(\alpha,\phi)$ and $(\beta,\phi')$. Then $\Psi_\alpha$ contracts total variation on $\esD_1(X)$ by the factor $2(1-\lambda)$, so its stationary population $\mu_\alpha$ exists, is unique, and attracts every population geometrically. With $\varepsilon:=\sup_{x,y}\esTV\bigl(\alpha(x,y),\beta(x,y)\bigr)$,
+\[
+\esTV(\mu_\alpha,\mu_\beta)\ \le\ \frac{(1-\lambda)\,\varepsilon+\lambda\,\esTV(\phi,\phi')}{2\lambda-1}.
+\]
+\end{Proposition}
+\begin{proof}
+$\esTV(\mu\otimes\mu,\mu'\otimes\mu')\le2\,\esTV(\mu,\mu')$ and kernels do not increase total variation, so $\esTV(\Psi_\alpha\mu,\Psi_\alpha\mu')\le2(1-\lambda)\esTV(\mu,\mu')$. At a fixed population, $\esTV(\Psi_\alpha\mu,\Psi_\beta\mu)\le(1-\lambda)\varepsilon+\lambda\esTV(\phi,\phi')$. Apply both to $\mu_\alpha=\Psi_\alpha\mu_\alpha$ and $\mu_\beta=\Psi_\beta\mu_\beta$.
+\end{proof}
+The bound degenerates at the critical food fraction, and below it no bound of this kind holds: the toy chemostat has two stationary populations for one kernel.
+
+\begin{Remark}[limits of the invariant]
+The vital mass is the same for every stationary population and for every total kernel, and vitality is positive without any organization as soon as offspring differ from food in composition (\cref{prop:null}). What carries information is the departure of vitality from its null value, and that still does not separate organisms from tar. Life in this framework is the conjunction of a living organization (\cref{def:org}), a vitality above its null value, and heredity (\cref{cor:replicators}). The reading is informational: operands are not consumed. Conservation laws are extra structure, a grading of $X$ respected by $\alpha$, and are not treated here.
+\end{Remark}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{fig_chemostat_soup.pdf}
+\caption{(a) Stationary states of the toy chemostat of \cref{ex:toy}; dots are numerically iterated populations. (b) Mean viability in a chemostat of $300$ replicators $e_D$ built by the recursion theorem (\cref{cor:replicators}), with single-site mutation rate $0.05$ and viability increasing in the number of payload sites matching a fixed target.}\label{fig:one}
+\end{figure}
+
+\subsection{Reflexivity}\label{sec:refl}
+
+\begin{Definition}\label[definition]{def:rep}
+Let $\iota\colon X\to X$ be an injection (an \emph{operand encoding}; the identity unless stated). A kernel $t\colon X\esKto X$ is \emph{represented} by $a\in X$ via $\iota$ if $a\cdot\iota(y)=t(y)$ for all $y$, and \emph{$c$-represented} if $a\cdot\iota(y)\ge e^{-c}\,t(y)$. $\esRep(\esX)$ is the set of represented kernels. $\esX$ is \emph{reflexive for a class} $\mathcal K$ of kernels if $\mathcal K\subseteq\esRep(\esX)$, and \emph{$c$-reflexive} with $c$-representation.
+\end{Definition}
+
+\begin{Definition}\label[definition]{def:prefix}
+A \emph{prefix magma} is a stochastic magma of the form $x\cdot y=\gamma(x*y)$ for a monoid $(X,*)$ and a kernel $\gamma\colon X\esKto X$. It satisfies $(x*y)\cdot z=x\cdot(y*z)$. If $X=\Sigma^*$ carries a prefix-free injection $\esQ$ (quotation), put $\langle x,y\rangle:=\esQ(x)*y$ and $s(a,x):=a*\esQ(x)$; then
+\[
+s(a,x)\cdot y=a\cdot\langle x,y\rangle .
+\]
+A magma with deterministic total maps $s,\langle\cdot,\cdot\rangle$ satisfying this identity \emph{has parameters}. The parameters are \emph{injective} if $x\mapsto s(a,x)$ is injective for every $a$, and \emph{effective} if moreover $X$ is a decidable set of strings, $s$ is computable with decidable range, and $x$ can be computed from $s(a,x)$ and $a$. The parameters of a prefix magma on $\Sigma^*$ are injective, and they are effective when $\esQ$ is computable with a decidable image.
+\end{Definition}
+In a prefix magma the parameter theorem holds by construction: currying is concatenation. The three free carriers, the free monoid (sequences), the free commutative monoid (multisets) and the free semilattice (sets), are the structural regimes of the Lambek calculus, linear logic and intuitionistic logic; polymers and language live on the first, chemistry and populations on the second, theories on the third.
+
+\begin{Theorem}[stochastic diagonal \esTag{P, N}]\label[theorem]{thm:diag}
+Let $\esX$ be a stochastic magma, $\iota\colon X\to X$ any map and $\tau\colon X\esKto X$ a kernel. If some $a\in X$ satisfies $a\cdot\iota(x)=\tau_*\bigl(x\cdot\iota(x)\bigr)$ for all $x$, then $\omega:=a\cdot\iota(a)$ is $\tau$-invariant: $\tau_*\omega=\omega$. If the hypothesis holds at $x=a$ up to $\varepsilon$ in total variation, then $\esTV(\omega,\tau_*\omega)\le\varepsilon$.
+\end{Theorem}
+\begin{proof}
+Put $x=a$.
+\end{proof}
+This is Lawvere's argument \cite{Law69,Yan03} in a copy-discard category, where the diagonal is applied to a deterministic point and the conclusion is an invariant state in place of a fixed point; see \cite{Rob23} for substructural versions. The form valid in any base, with outputs in a second object, is \cref{thm:gendiag}. With $\iota=\esQ$ the self-application $x\cdot\esQ(x)$ is Quine's ``applied to its own quotation''.
+
+\begin{Corollary}[universality requires mortality \esTag{P, N}]\label[corollary]{cor:mortal}
+In the situation of \cref{thm:diag} let $\tau$ be total with no invariant probability distribution. Then $a\cdot\iota(a)=0$. Hence in a total magma no element represents $x\mapsto\tau_*(x\cdot\iota(x))$ for such $\tau$. On $X=\Sigma^*$ this applies to ``apply the argument to its own quotation, then append a letter''; in particular a lower semicomputable magma that is reflexive for all lower semicomputable kernels is not total.
+\end{Corollary}
+\begin{proof}
+If $\omega\neq0$ then $\omega/\|\omega\|$ is an invariant probability distribution. Appending a letter is injective without cycles; an invariant subdistribution is constant along infinite orbits, hence zero.
+\end{proof}
+
+\begin{Corollary}[fair coin or silence \esTag{P, N}]\label[corollary]{cor:coin}
+Let $o\colon X\esKto\{0,1\}$ be total and let $\tau$ be total with $o\circ\tau=\mathrm{swap}\circ o$. Then in the situation of \cref{thm:diag}, $o_*\omega=(q,q)$ with $q=\tfrac12\|\omega\|$.
+\end{Corollary}
+An element wired to contradict its own observable verdict about itself answers yes and no with equal probability, or does not answer. With deterministic semantics $q=0$: the halting problem and the Gödel sentence. With randomization $q=\tfrac12$ is available: this is how reflective oracles avoid diagonalization \cite{FTC15}.
+
+\begin{Theorem}[recursion \esTag{P, N}]\label[theorem]{thm:rec}
+Let $\esX$ have parameters and let $h\colon X\otimes X\esKto X$. If the kernel $\langle x,w\rangle\mapsto h\bigl(s(x,x),w\bigr)$ is represented by $d$ via the pairing, then $e:=s(d,d)$ satisfies $e\cdot w=h(e,w)$ for all $w$.
+\end{Theorem}
+\begin{proof}
+$e\cdot w=s(d,d)\cdot w=d\cdot\langle d,w\rangle=h\bigl(s(d,d),w\bigr)=h(e,w)$.
+\end{proof}
+This is Kleene's proof \cite{Kle38}. It survives stochasticity because $s$ is deterministic: the name is copied as data, it is not resampled. That is von Neumann's separation of the description that is copied from the description that is interpreted \cite{vN66}.
+
+\begin{Corollary}[evolvable replicators \esTag{P, N}]\label[corollary]{cor:replicators}
+Let $\esX$ have injective parameters. Let $P\subseteq X$ be a set of payloads, $m\colon P\esKto P$ a substochastic kernel (mutation, with loss of inviable offspring), $\psi\colon P\otimes X\esKto X$ (phenotype) and $\theta\in(0,1]$. Suppose the kernel of \cref{thm:rec} is represented for
+\[
+h\bigl(e,\langle D,y\rangle\bigr):=\theta\,\bigl(s(e,\cdot)\bigr)_*m(D)+(1-\theta)\,\psi(D,y).
+\]
+Then there is $e$ such that the elements $e_D:=s(e,D)$, $D\in P$, are pairwise distinct and
+\[
+e_D\cdot y=\theta\,(e_{\,\cdot})_*m(D)+(1-\theta)\,\psi(D,y).
+\]
+The first term is the \emph{reproductive branch}: its outputs lie in the family $\{e_{D'}\}$ and carry a payload drawn from $m(D)$. The second is the \emph{phenotype branch}; it is arbitrary and may leave the family. Count as descendants the outputs of the reproductive branch, which is unambiguous for instance when $\psi$ takes its values outside the family. Then a population of replicators with payload law $p$ has descendants with payload law $p\,m/\|p\,m\|$. This is the replicator--mutator equation in discrete time \cite{PN02} when $m(D'\mid D)=w(D)\,\kappa(D'\mid D)$ for a stochastic mutation kernel $\kappa$ and fitnesses $w$, and its form with viability selection on the offspring when $m(D'\mid D)=\kappa(D'\mid D)\,w(D')$. If the parameters are effective, the payload is computable from the replicator.
+\end{Corollary}
+\begin{proof}
+\Cref{thm:rec} gives $e\cdot\langle D,y\rangle=h(e,\langle D,y\rangle)$, and $e_D\cdot y=e\cdot\langle D,y\rangle$. Injectivity of $s(e,\cdot)$ makes the $e_D$ distinct and identifies the law of an offspring with the law of its payload.
+\end{proof}
+Without injectivity the statement is empty: on $X=\{0,1\}$ with $x\cdot y=\delta_0$ and $s\equiv0$ the parameter identity holds, the constant kernel is represented, and $e_0=e_1$ \esTag{N}.
+
+\begin{Example}[executed \esTag{N}, \cref{fig:one}b]\label[example]{ex:exec}
+In a prefix magma on strings with netstring quotation $\esQ(x)=|x|\esCode{:}x$ and one constructor primitive \esCode{R}, the construction gives $d=\esCode{R}$, $e=\esCode{R1:R}$ and $e_{\esCode{GATTACA}}=\esCode{R1:R7:GATTACA}$. With exact kernels: $e_D\cdot y=e_D$ for every operand when $m$ is the identity; with single-site mutation the offspring law is the pushforward of $m(D)$ and every offspring is again some $e_{D'}$. Here $\theta=1$, there is no phenotype branch, and selection acts on the viability of the offspring. In a chemostat of $300$ such texts with visible selection on the payload, mean viability rose from $0.34$ to $0.97$ in $200$ generations.
+\end{Example}
+
+\begin{Theorem}[a universal magma \esTag{P}]\label[theorem]{thm:universal}
+Fix a universal probabilistic machine with an acceptable programming system, and choose its parameter function $s$ injective, with decidable range and computable inverse, as padding allows. Let $\esU$ be the magma on $\{0,1\}^*$ with $x\cdot y$ the output law of program $x$ on input $y$. (a) $\esRep(\esU)$ is the set of lower semicomputable kernels \cite{ZL70,LMSS56}. (b) Every lower semicomputable magma on a decidable set of strings is isomorphic, by a computable embedding, to a closed subset of $\esU$. (c) $\esU$ is not total. (d) $\esU\otimes\esU$ embeds in $\esU$, and any two universal magmas embed in each other.
+\end{Theorem}
+\begin{proof}
+(b) Let $(Y,\beta)$ be such a magma. Let $h(e,\langle y,w\rangle)$ output $s(e,z)$ with probability $\beta(z\mid y,y')$ if $w=s(e,y')$ with $y'\in Y$, and nothing otherwise. $\esU$ has effective parameters by the s-m-n theorem and the choice of $s$, so the condition on $w$ is decidable, and by (a) and \cref{thm:rec} there is $e$ with $e\cdot\langle y,w\rangle=h(e,\langle y,w\rangle)$. Put $f(y):=s(e,y)$. Then $f(y)\cdot f(y')=e\cdot\langle y,s(e,y')\rangle=f_*\beta(y,y')$, and $f$ is computable, and injective because $s(e,\cdot)$ is. (c) is \cref{cor:mortal}. (d) follows from (b).
+\end{proof}
+Part (a) is standard. The construction in (b) was executed with exact kernels for random finite magmas \esTag{N}. $\esU$ plays the role that the Rado graph plays for countable graphs: one object containing a copy of every computable object of its kind.
+
+\subsection{Evocation}\label{sec:evoc}
+
+Let $\Sigma$ be a finite alphabet with at least two letters. A \emph{semimeasure} is $\pi\colon\Sigma^*\to[0,1]$ with $\pi(\varepsilon)\le1$ and $\pi(x)\ge\sum_a\pi(xa)$; it is a \emph{measure} (a process) if both are equalities. Conditionals are $\pi(w\mid x)=\pi(xw)/\pi(x)$. With an end marker $\bot\in\Sigma$, the \emph{prefix magma} of $\pi$ is defined on $X=(\Sigma\setminus\{\bot\})^*$ by $(u\cdot y)(z):=\pi(z\bot\mid u\,y)$. Where quotation is used, $\Sigma$ has at least two letters besides $\bot$, \emph{strings} are the elements of $X$, and $\esQ\colon X\to X$ is an \emph{effective} quotation: a computable injection whose image is prefix-free and decidable, and for which it is decidable whether a string is a prefix of an image. Netstrings are an example, and so is $x\mapsto1^{|x|}0\,x$.
+
+\begin{Definition}\label[definition]{def:evoc}
+For semimeasures $\pi,\mu$ put $d(\pi,\mu):=\sup_{x:\,\mu(x)>0}\bigl[\ln\mu(x)-\ln\pi(x)\bigr]_+$. Say that $\pi$ \emph{evokes} $\mu$ \emph{at cost} $c$ if $d(\pi,\mu)\le c$, and let $\esEv(\pi):=\{\mu:d(\pi,\mu)<\infty\}$.
+\end{Definition}
+
+\begin{Lemma}[\esTag{P, N}]\label[lemma]{lem:evocmetric}
+(i) $d$ satisfies the triangle inequality, so semimeasures form a Lawvere metric space. (ii) For a measure $\mu$ and $c>0$: $d(\pi,\mu)\le c$ if and only if $\pi=e^{-c}\mu+(1-e^{-c})\rho$ for a semimeasure $\rho$. In particular a mixture component of weight $w$ is evoked at cost at most $\ln(1/w)$.
+\end{Lemma}
+\begin{proof}
+(i) $\ln\tfrac{\rho}{\pi}=\ln\tfrac{\rho}{\mu}+\ln\tfrac{\mu}{\pi}$. (ii) $\rho:=(\pi-e^{-c}\mu)/(1-e^{-c})$ is nonnegative by hypothesis and superadditive because $\mu$ is additive.
+\end{proof}
+
+\begin{Proposition}[completeness \esTag{P, N}]\label[proposition]{prop:complete} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Let $(\pi_n)$ be forward Cauchy: for every $\varepsilon>0$ there is $N$ with $d(\pi_n,\pi_m)\le\varepsilon$ whenever $N\le n\le m$. Then $\pi_n$ converges pointwise to a semimeasure $\pi_\infty$, $d(\pi_n,\pi_\infty)\to0$, and $d(\pi_\infty,\mu)=\lim_nd(\pi_n,\mu)$ for every semimeasure $\mu$.
+\item The symmetrized distance $\max\{d(\pi,\mu),d(\mu,\pi)\}=\sup_x|\ln\pi(x)-\ln\mu(x)|$ is a complete extended metric on semimeasures.
+\item Approximation from below is not convergence. The truncations $\pi^{(t)}(x):=\pi(x)\,[\,|x|\le t\,]$ of a semimeasure of unbounded support increase to $\pi$, and $d(\pi^{(t)},\pi)=\infty$ for every $t$.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) The hypothesis says $\pi_m\le e^{\varepsilon}\pi_n$ for $N\le n\le m$. Hence $\limsup_m\pi_m(x)\le e^{\varepsilon}\liminf_n\pi_n(x)$ for every $\varepsilon$, and the limit exists. Finite sums commute with limits, so $\pi_\infty$ is a semimeasure, and $\pi_\infty\le e^{\varepsilon}\pi_n$ gives $d(\pi_n,\pi_\infty)\le\varepsilon$. Then $d(\pi_n,\mu)\le\varepsilon+d(\pi_\infty,\mu)$ by the triangle inequality, and $\ln\mu(x)-\ln\pi_\infty(x)=\lim_n\bigl[\ln\mu(x)-\ln\pi_n(x)\bigr]\le\liminf_nd(\pi_n,\mu)$ for every $x$ with $\mu(x)>0$. (ii) A Cauchy sequence for the symmetrized distance is forward Cauchy, and letting $m\to\infty$ in $\pi_n\le e^{\varepsilon}\pi_m$ gives $d(\pi_\infty,\pi_n)\le\varepsilon$. (iii) $\pi^{(t)}$ vanishes on strings longer than $t$.
+\end{proof}
+The space of models needs no completion. Limits are one-sided in general: a decreasing sequence converges to its infimum, which need not evoke any of its members. By (iii) the lower approximations of a semimeasure do not converge to it, and no computable semimeasure is at finite distance $d(\pi,M)$ from the universal one of \cref{prop:prompt}, since it would dominate every computable measure, against \cref{thm:open}.
+
+For a finite family of models the similarity matrix of this metric is $Z_{ij}=e^{-d(\pi_i,\pi_j)}=\max\{w\le1:\pi_i\ge w\,\pi_j\}$, the largest share of $\pi_j$ in $\pi_i$ (\cref{lem:evocmetric}), and the magnitude of the family, in the sense used for categories of texts in \cite{BV25}, is the total of a weighting $v$ with $Zv=\mathbf 1$. For $n$ mutually singular measures together with a mixture of them the weighting is $1$ on the measures and $0$ on the mixture; if a share $s$ of the mixture is singular to the family, its weight is $s$ \esTag{N}. Magnitude thus counts a model by what it adds to the others. The magnitude of infinite families is open.
+
+\begin{Theorem}[the price of a name bounds regret \esTag{S, N}]\label[theorem]{thm:regret}
+Let $\mu$ be a measure with $d(\pi,\mu)=c<\infty$. For every $x$ with $\mu(x)>0$,
+\[
+\sum_{t\le|x|}\ln\frac{\mu(x_t\mid x_{<t})}{\pi(x_t\mid x_{<t})}=\ln\frac{\mu(x)}{\pi(x)}+\ln\pi(\varepsilon)\ \le\ c .
+\]
+Hence $\sum_t\esE_\mu\esKL\bigl(\mu(\cdot\mid x_{<t})\,\|\,\pi(\cdot\mid x_{<t})\bigr)\le c$, and $\pi(\cdot\mid x_{<t})-\mu(\cdot\mid x_{<t})\to0$ in total variation $\mu$-almost surely.
+\end{Theorem}
+This is the Solomonoff--Hutter bound \cite{Sol78,Hut05} and a quantitative form of merging of opinions \cite{BD62}, restated in the metric $d$: a $\mu$-typical text is a name of $\mu$, and its price in nats is at most the distance from $\pi$ to $\mu$. Finite distance needs an atom, by \cref{lem:evocmetric}(ii). Under a continuous prior, such as Laplace's rule for binary i.i.d.\ sources, every source is at infinite distance from the mixture, and the regret along its typical sequences grows like $\tfrac12\ln n$ \esTag{N}. A countable mixture replaces that logarithm by the constant $\ln(1/w)$.
+
+\begin{Proposition}[prompting \esTag{P, N}]\label[proposition]{prop:prompt}
+Let $M$ be a universal lower semicomputable semimeasure \cite{ZL70}, $k\ge1$, and $(t_d)_d$ a uniformly lower semicomputable family of kernels from $k$-tuples of strings to strings. There is a constant $c_0$ such that for all $d$, $\bar v=(v_1,\dots,v_k)$ and $z$
+\[
+M\bigl(z\bot\mid \esQ(d)\,\esQ(v_1)\cdots\esQ(v_k)\bigr)\ \ge\ e^{-c_0}\,t_d(z\mid\bar v).
+\]
+\end{Proposition}
+\begin{proof}
+Call a string $u=\esQ(d)\esQ(v_1)\cdots\esQ(v_k)$ a \emph{prompt}. Prompts form a prefix-free set, and it is decidable whether a string is a prefix of a prompt, is a prompt, or properly extends one, in which case $d$ and $\bar v$ are computed from it. Define $\nu$ on all strings by three cases:
+\[
+\nu(x):=\begin{cases}
+M(x) & \text{if $x$ is a prefix of a prompt, a prompt included;}\\[2pt]
+M(u)\sum_{z:\,w\preceq z\bot}t_d(z\mid\bar v) & \text{if $x=uw$ with $u$ a prompt and $w$ nonempty;}\\[2pt]
+0 & \text{otherwise, off the prompt tree.}
+\end{cases}
+\]
+The cases are exclusive because prompts are prefix-free. $\nu$ is lower semicomputable and $\nu(\varepsilon)=M(\varepsilon)\le1$. The inequality $\nu(x)\ge\sum_a\nu(xa)$ holds in each case: at a proper prefix of a prompt because $M$ is a semimeasure and $\nu\le M$ on the children; at a prompt because $\|t_d(\bar v)\|\le1$; beyond a prompt by sorting the outputs $z$ by their next letter; and off the tree because the children are off the tree. So $\nu$ is a lower semicomputable semimeasure, $M\ge e^{-c_0}\nu$ for a constant $c_0$, and $M(uz\bot)/M(u)\ge e^{-c_0}\nu(uz\bot)/M(u)=e^{-c_0}t_d(z\mid\bar v)$.
+\end{proof}
+The mechanism: a mixture component that agrees with the mixture on the prompt keeps its posterior weight after any prompt. With $k=1$ and $(t_d)$ an enumeration of the lower semicomputable kernels \cite{ZL70}, every such kernel is $c_0$-represented in the prefix magma $\esMM$ of $M$ by a quoted description, with one constant for all kernels.
+
+\begin{Corollary}[compiling a magma into $\esMM$ \esTag{P, N}]\label[corollary]{cor:compile}
+There is a constant $c_0$ such that every lower semicomputable magma $\esY=(Y,\beta)$ on a decidable set of strings has an injective deterministic simulation $f_\beta\colon\esY\to\esMM$ with $|f_\beta|\le c_0$, of the form $f_\beta(y)=\esQ(d_\beta)\,\esQ(y)$. Hence $d(\esY,\esMM)\le c_0$.
+\end{Corollary}
+\begin{proof}
+Take $k=3$, let $(t_d)$ enumerate the lower semicomputable kernels from triples of strings to strings, and let $c_0$ be the constant of \cref{prop:prompt}. Let $d_\beta$ be an index of the kernel that, on $(v_1,v_2,v_3)$ with $v_1,v_3\in Y$, outputs $\esQ(v_2)\esQ(z)$ with probability $\beta(z\mid v_1,v_3)$, and nothing otherwise. The string $f_\beta(y)f_\beta(y')=\esQ(d_\beta)\esQ(y)\esQ(d_\beta)\esQ(y')$ is the prompt for $d_\beta$ and $(y,d_\beta,y')$, so
+\[
+M\bigl(f_\beta(z)\bot\mid f_\beta(y)f_\beta(y')\bigr)\ \ge\ e^{-c_0}\,t_{d_\beta}\bigl(\esQ(d_\beta)\esQ(z)\mid y,d_\beta,y'\bigr)=e^{-c_0}\beta(z\mid y,y').\qedhere
+\]
+\end{proof}
+One injection serves in the operator position, in the operand position and for the output. The program copies its name from the operand, so no recursion theorem is needed. The complexity of $\esY$ appears in the length of the names, not in the cost per interaction. The conditional of $M$ is limit computable and neither lower nor upper semicomputable \cite{LH15}. The interaction of $\esMM$ is a sub-family of these conditionals, so it is computable relative to the halting problem: prediction sits at most one jump above computation (\cref{prop:genuniv}).
+
+\begin{Proposition}[the interaction of $\esMM$ up to a constant \esTag{P, N}]\label[proposition]{prop:Mint}
+Let $m$ be a universal lower semicomputable discrete semimeasure on $X$: a lower semicomputable $m\colon X\to[0,1]$ with $\sum_sm(s)\le1$ that dominates every other one up to a constant factor \cite{ZL70,Hut05}. For $p\in X$ let $m^{\uparrow}(p):=\sum_{s\in X,\ p\preceq s}m(s)$ and $T(p):=\sum_{z\in X}M(pz\bot)$.
+\begin{enumerate}[label=(\roman*)]
+\item There are constants $0<c\le C$ with $c\,m(s)\le M(s\bot)\le C\,m(s)$ for all $s\in X$. Hence
+\[
+c\,\frac{m(uyz)}{M(uy)}\ \le\ (u\cdot y)(z)\ \le\ C\,\frac{m(uyz)}{M(uy)} ,
+\]
+so that the cost $-\ln(u\cdot y)(z)$ of a completion is $\ln M(uy)-\ln m(uyz)$ up to an additive constant. With the prefix complexity $K=-\log_2m+O(1)$ and $KM:=-\log_2M$ it is $\bigl(K(uyz)-KM(uy)\bigr)\ln2+O(1)$.
+\item The viability of a context $p=uy$ is $\|u\cdot y\|=T(p)/M(p)$, and $c\,m^{\uparrow}(p)\le T(p)\le C\,m^{\uparrow}(p)$. Along every computable sequence in $(\Sigma\setminus\{\bot\})^{\esN}$ the viability of the prefixes tends to $0$. If $M$ is a mixture $\sum_iw_i\nu_i$ with positive weights over an enumeration of all lower semicomputable semimeasures, there is $\theta<1$ with $\|u\cdot y\|\le\theta$ for all $u$ and $y$.
+\item The interaction of $\esMM$ is not computable.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) The strings $s\bot$ with $s\in X$ form a prefix-free set, so $\sum_sM(s\bot)\le M(\varepsilon)\le1$, and $s\mapsto M(s\bot)$ is a lower semicomputable discrete semimeasure: $M(s\bot)\le C\,m(s)$. Conversely $\rho(x):=\sum_{s:\,x\preceq s\bot}m(s)$ is a lower semicomputable semimeasure on $\Sigma^*$ with $\rho(s\bot)=m(s)$, and $M$ dominates it. (ii) The bounds on $T$ are (i), summed over $z$. For a computable $x$ the measure concentrated on $x$ is computable, so $M(x_{1:n})$ is bounded below, while $m^{\uparrow}(x_{1:n})\to0$, because the sets of strings that extend $x_{1:n}$ decrease to the empty set. For the last claim put $\sigma(p):=m^{\uparrow}(p)$ for $p\in X$ and $\sigma:=0$ on strings that contain $\bot$. This is a lower semicomputable semimeasure without terminated mass. If it occurs in the mixture with weight $w$, then $M(p)-T(p)\ge w\,m^{\uparrow}(p)$, because $\nu(p)-\sum_z\nu(pz\bot)\ge0$ for every semimeasure $\nu$, and therefore $T(p)/M(p)\le C/(C+w)$. (iii) Let $G(p,z):=M(pz\bot)/M(p)$. For $p\in X$, a letter $a\neq\bot$ and any $z\in X$,
+\[
+\frac{M(pa)}{M(p)}=\frac{G(p,az)}{G(pa,z)} ,
+\]
+so if $G$ were computable, the conditionals of $M$ on strings without $\bot$ would be computable, and the diagonal of \cite{LH15} would apply. Fix letters $a\neq b$ other than $\bot$. For every $w\in X$ the conditionals $M(a\mid wa^k)$ tend to $1$, because $M$ dominates the computable measure concentrated on $wa^{\infty}$. So one can compute $k$ with $M(a\mid wa^k)>\tfrac12$ and pass to $wa^kb$, where $M(b\mid wa^k)<\tfrac12$. Iterating from the empty string gives a computable sequence $x$ with $M(x_{1:n})\to0$, although $M$ dominates the measure concentrated on $x$.
+\end{proof}
+The price of a completion in the ideal medium is thus the complexity of the whole text beyond what the prompt has already paid for. Every interaction of the mixture is mortal, uniformly, which makes \cref{cor:mortal} quantitative. Viability belongs to prompts that look like the beginning of a finite message; a prompt that a computable process could continue for ever loses it. Whether the interaction is lower semicomputable stays open \esTag{C}. The diagonal of \cite{LH15} concerns the conditionals letter by letter, which the interaction determines only as quotients of its values, and by (ii) it cannot be run inside the sub-family, where it would need completions of probability bounded below along a computable sequence of contexts. The identities and inequalities of this proof were checked on random rational semimeasures \esTag{N}; the statements about $M$ itself are not computable and rest on the proof.
+
+\begin{Definition}[evocative structure]\label[definition]{def:evocative}
+An \emph{evocative structure} is $(\Sigma,\pi,\mathcal K,c_0)$: a semimeasure $\pi$ on $\Sigma^*$ and a class $\mathcal K$ of kernels on $X$, containing the identity and closed under composition, such that
+\begin{enumerate}[label=(\Alph*)]
+\item[(R)] every $t\in\mathcal K$ is $c_0$-represented in the prefix magma of $\pi$ via $\esQ$;
+\item[(E)] for every total $t\in\mathcal K$ and a fixed computable input law $\rho$ of full support, the example process $\mu_{t,\rho}$, the law of $\esQ(y_1)\esQ(z_1)\esQ(y_2)\esQ(z_2)\cdots$ with $y_i\sim\rho$ i.i.d.\ and $z_i\sim t(y_i)$, lies in $\esEv(\pi)$.
+\end{enumerate}
+\end{Definition}
+(R) is naming by description, (E) is naming by examples: by \cref{thm:regret} the predictions of $\pi$ for $z_{n+1}$ merge with $t(y_{n+1})$ at total expected cost $d(\pi,\mu_{t,\rho})$. The ideal evocative structure is $(M,\text{lower semicomputable kernels})$: (R) is \cref{prop:prompt}, and (E) holds because $\mu_{t,\rho}$ is a computable measure when $t$ is total and $\rho$ is computable, so that $M$ dominates it. A Bayes mixture with positive weights over a countable class evokes every member of the class and in general does not satisfy (R); $\esU$ satisfies (R) and is not given by a semimeasure. \esTag{E}: trained language models are approximately evocative, on a large class, within a finite context.
+
+\begin{Proposition}[selection is conditioning \esTag{P, N}]\label[proposition]{prop:select}
+Let $\kappa\colon X\esKto Y\sqcup\{\bot\}$ be total (failure is visible), with $Y\subseteq X$. The conditioned kernel $\hat\kappa=\kappa|_Y/(1-\kappa(\bot\mid\cdot))$ is the law of ``retry until success'', and the expected number of trials is $e^{s}$ with $s=-\ln(1-\kappa(\bot\mid x))$ the surprisal of success. If $\esX$ has parameters and represents $\langle x,w\rangle\mapsto\kappa(w)|_Y+\kappa(\bot\mid w)\,\bigl(s(x,x)\cdot w\bigr)$ by $d$, then $e=s(d,d)$ represents $\hat\kappa$ wherever $\kappa(\bot\mid w)<1$.
+\end{Proposition}
+\begin{proof}
+\Cref{thm:rec} gives $e\cdot w=\kappa(w)|_Y+\kappa(\bot\mid w)(e\cdot w)$, and $v=k+pv$ has the unique solution $k/(1-p)$ for $p<1$.
+\end{proof}
+Visible failure can be converted into time; silent failure (mass lost without a signal) cannot, since the normalized output law of a probabilistic program is not lower semicomputable in general. Natural selection, proof checking and verification are the visible kind.
+
+\begin{Proposition}[selective load on three scales \esTag{S, P, N}]\label[proposition]{prop:haldane}
+Let types $i$ have frequencies $w_i(t)$ and fitnesses $f_i(e_t)>0$ in environment $e_t$, with $w_i(t+1)=w_i(t)f_i(e_t)/\bar f_t$ and $\bar f_t=\sum_jw_j(t)f_j(e_t)$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Logarithmic scale, exact.} For every type $k$ and every environment sequence,
+\[
+\sum_{t<n}\ln\frac{f_k(e_t)}{\bar f_t}=\ln\frac{w_k(n)}{w_k(0)}\ \le\ \ln\frac{1}{w_k(0)} .
+\]
+\item \emph{Arithmetic scale.} If fitness is normalized so that $f_k\equiv1$ and $f_i\le1$, the cumulative selective deaths satisfy
+\[
+\sum_{t<n}(1-\bar f_t)\ \le\ \sum_{t<n}-\ln\bar f_t=\ln\frac{w_k(n)}{w_k(0)}\ \le\ \Bigl(1+\frac{s}{2(1-s)}\Bigr)\sum_{t<n}(1-\bar f_t),
+\]
+the last inequality whenever $1-\bar f_t\le s<1$ for all $t$.
+\item \emph{Search scale.} Retrying until an event of probability $e^{-c}$ occurs takes $e^{c}$ trials in expectation (\cref{prop:select}).
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) telescopes. (ii) $1-x\le-\ln x\le(1-x)+\tfrac{(1-x)^2}{2x}$ for $x\in(0,1]$.
+\end{proof}
+With likelihoods as fitnesses, (i) is \cref{thm:regret} for a mixture (replicator dynamics is Bayesian updating \cite{Shalizi09,Harper09}), and its learning-theoretic reading is developed in \cite{McGee22}. With two types and constant selection, the left side of (ii) is Haldane's cost of a substitution, the number of selective deaths per capita, which for weak selection he found to be $-\ln p_0$ whatever the selection coefficient \cite{Hal57,Kim61}. Parts (i) and (ii) say what is exact in this: for a complete substitution $-\ln p_0$ is the logarithmic load for every $s$, and the arithmetic load lies below it by a relative amount of at most $s/(2-s)$. For $p_0=10^{-3}$ the script gives the logarithmic load $6.9078$ for $s=0.1$ and for $s=0.01$, and the arithmetic loads $6.6063$ and $6.8782$ \esTag{N}. The three quantities are related and are not equal. Regret and logarithmic load are measured in nats; selective deaths number at most as many; and a serial searcher pays $e^{c}$ trials for a name of cost $c$, where a replicating population pays $c$ nats per lineage, because copying amplifies.
+
+\begin{Theorem}[open-endedness \esTag{P, N}]\label[theorem]{thm:open}
+Let $|\Sigma|\ge2$. For every measure $\pi$ on $\Sigma^{\esN}$ there is a sequence $\bar x$ with $\pi(\bar x_{1:n})\le|\Sigma|^{-n}$ for all $n$. With $\pi':=\tfrac12(\pi+\delta_{\bar x})$ one has $d(\pi',\pi)\le\ln2$, $d(\pi,\pi')=\infty$ and $\esEv(\pi)\subsetneq\esEv(\pi')$. If $\pi$ is computable, $\bar x$ can be chosen computable with the bound weakened by a constant factor. Hence computable measures have no maximal element for evocation; an element at finite distance above every lower semicomputable semimeasure exists ($M$), and it is neither a measure nor computable.
+\end{Theorem}
+\begin{proof}
+Choose $\bar x_n$ minimizing $\pi(\cdot\mid\bar x_{<n})$. The rest is \cref{lem:evocmetric}.
+\end{proof}
+This is the classical diagonal against universal prediction \cite{Leg06}, read as a statement about the metric: one can always move up at cost $\ln2$ and never come back at finite cost. Together with \cref{cor:mortal}: a complete medium is partial and non-computable, and every embodied one is extendable. Extensions of theories by consistency statements, arms races between hosts and parasites, and the impossibility of predicting an agent as complex as oneself are instances.
+
+\subsection{The General Theory: Bases, Signatures, Readings}\label{sec:general}
+
+\Cref{sec:magmas,sec:org,sec:refl,sec:evoc} fixed one base category, one binary operation and three semirings. None of these choices is essential. This section restates the definitions and the main theorems with a base, a signature and a semiring of weights as parameters (\cref{tab:general}), and records what each step adds: new instances, and five statements that are invisible in the special case (\cref{prop:genealogy,prop:nolunch,prop:raf,cor:instances,prop:qnames}).
+
+\begin{table}[H]
+\caption{From stochastic magmas to structures over a base, a signature and a reading.}\label{tab:general}
+\centering\small
+\begin{tabularx}{\textwidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\Cref{sec:magmas,sec:org,sec:refl,sec:evoc} & Parameter & General form and new instances \\
+\midrule
+$\esSubStoch$ & base $\esCalC$ & relations, cost matrices, quantale-valued matrices, measurable kernels, quantum operations (\cref{def:base,ex:bases}) \\
+one binary operation & signature $\Omega$ & operator and operand slots; rules with several premises, catalysed reactions, mutation (\cref{def:omega}) \\
+cost of a simulation & defect $|f|$ & a normed category, functorial in base and signature (\cref{prop:normed}) \\
+three readings & semiring $R$ & one genealogy series for all readings; tempering as a path of semirings (\cref{prop:genealogy,cor:readings}) \\
+lattices of subsets & complete lattice $L$ & quantale-valued organizations; RAF sets (\cref{thm:genlattice,prop:nolunch,prop:raf}) \\
+threshold $\lambda=\tfrac12$ & arity law $g$ & vital mass as a survival probability (\cref{thm:mixed}) \\
+elements, outputs in $X$ & clonable states, output object $Y$ & diagonal and recursion with quantum outputs; quantum names at subunit weight (\cref{thm:gendiag,thm:genrec,cor:instances,prop:qnames}) \\
+finite alphabet, $\esU$ & measurable alphabet, $\esU_\Omega^A$ & regret, open-endedness, universal structures (\cref{prop:genevoc,prop:genuniv}) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{Bases}
+
+\begin{Definition}[base]\label[definition]{def:base}
+A \emph{base} is a symmetric monoidal category $(\esCalC,\otimes,I)$ with
+\begin{enumerate}[label=(B\arabic*)]
+\item a class of \emph{classical} objects, containing $I$ and closed under $\otimes$, each carrying a commutative comonoid $(\esCpy_X\colon X\to X\otimes X,\ \mathrm{del}_X\colon X\to I)$ compatible with $\otimes$;
+\item on every hom-set a function $d\colon\esCalC(X,Y)\times\esCalC(X,Y)\to[0,\infty]$ with $d(u,u)=0$ and $d(w,u)\le d(w,v)+d(v,u)$;
+\item $d(v'\circ v,\,u'\circ u)\le d(v',u')+d(v,u)$ and $d(v\otimes v',\,u\otimes u')\le d(v,u)+d(v',u')$.
+\end{enumerate}
+Read $d(v,u)$ as the cost at which $v$ dominates $u$. A \emph{state} of $X$ is a morphism $I\to X$. A morphism $f$ between classical objects is \emph{copyable} if $\esCpy\circ f=(f\otimes f)\circ\esCpy$ and \emph{total} if $\mathrm{del}\circ f=\mathrm{del}$.
+\end{Definition}
+
+(B1) is a copy-discard structure on the classical part \cite{CJ19,Fri20}. (B2) and (B3) say that $\esCalC$ is enriched in Lawvere metric spaces with the additive tensor \cite{Law73}. For Markov categories and general divergences this kind of enrichment is the framework of \cite{Per24}. Here the distance satisfies the triangle inequality, totality is not assumed, and the distance comes from the scalars of the category:
+
+\begin{Lemma}[bases from scalars \esTag{P, N}]\label[lemma]{lem:scalars}
+Let $\esCalC$ be a symmetric monoidal category whose hom-sets are partially ordered, with $\circ$ and $\otimes$ monotone in each argument. Write $s\cdot u$ for the action of a scalar $s\in\esCalC(I,I)$ on a morphism $u$, and let $\kappa\colon(\esCalC(I,I),\circ)\to([0,\infty],+)$ be a monoid homomorphism. Then
+\[
+d(v,u):=\inf\{\kappa(s):\ s\cdot u\le v\}
+\]
+satisfies (B2) and (B3).
+\end{Lemma}
+\begin{proof}
+The action is monotone and natural: $(st)\cdot u=s\cdot(t\cdot u)$, $(s\cdot u')\circ(t\cdot u)=(st)\cdot(u'\circ u)$ and $(s\cdot u)\otimes(t\cdot u')=(st)\cdot(u\otimes u')$. If $s\cdot u\le v$ and $t\cdot v\le w$ then $(ts)\cdot u\le w$, with $\kappa(ts)=\kappa(t)+\kappa(s)$. If $s\cdot u\le v$ and $s'\cdot u'\le v'$ then $(s's)\cdot(u'\circ u)\le v'\circ v$ and $(ss')\cdot(u\otimes u')\le v\otimes v'$.
+\end{proof}
+
+\begin{Example}[five bases \esTag{N}]\label[example]{ex:bases}
+(a) $\esRel$: sets and relations ordered by inclusion; the scalars are $\{0,1\}$ with $\kappa(0)=\infty$, and $d(v,u)$ is $0$ if $u\subseteq v$ and $\infty$ otherwise.
+(b) $\esSubStoch$: scalars $[0,1]$, $\kappa=-\ln$, $d(v,u)=\sup\,[\ln u-\ln v]_+$. \Cref{def:sim,def:rep,def:evoc} are three uses of this one distance; for instance $e^{-c}f\alpha\le\beta(f\otimes f)$ says $d(\beta(f\otimes f),f\alpha)\le c$.
+(c) $\esMat(Q)$ for a commutative quantale $Q$: sets and $Q$-valued matrices with $(v\circ u)(z\mid x)=\bigvee_yv(z\mid y)\otimes u(y\mid x)$. For the Lawvere quantale $([0,\infty],\ge,+)$ this is $\esTrop$, cost matrices under min-plus composition, with $\kappa=\esId$ and $d(v,u)=\sup\,[v-u]_+$; $\esRel=\esMat(\{0,1\})$ embeds in it isometrically, as the matrices with entries $0$ and $\infty$.
+(d) Subprobability kernels between standard Borel spaces, ordered setwise, with scalars $[0,1]$ and $\kappa=-\ln$.
+(e) $\esCPm$: finite-dimensional C$^*$-algebras and completely positive trace-nonincreasing maps, with $\Phi\le\Psi$ when $\Psi-\Phi$ is completely positive, and $\kappa=-\ln$. On states $d(\sigma,\rho)$ is the max-relative entropy of $\rho$ with respect to $\sigma$ \cite{Dat09}, truncated at $0$; compare the quantum Markov categories of \cite{Par20}.
+
+In (a) to (d) every object is classical. In (e) the classical objects are the commutative algebras, and a noncommutative algebra has no copy map. The copyable states of a set $X$ in (a) to (c), and of $\mathbb C^X$ in (e), are the points of $X$ and the zero state.
+\end{Example}
+
+\subsubsection{Structures over a Signature}
+
+\begin{Definition}\label[definition]{def:omega}
+A \emph{signature} is a set $\Omega$ of operation symbols, each with an arity $(a_\omega,b_\omega)\in\esN^2$ with $k_\omega:=a_\omega+b_\omega\ge1$: $a_\omega$ operator slots and $b_\omega$ operand slots. An \emph{$\Omega$-structure} in a base $\esCalC$ is a classical object $X$ with morphisms $\alpha_\omega\colon X^{\otimes a_\omega}\otimes X^{\otimes b_\omega}\to X$. For $\Omega$-structures $\esX=(X,\alpha)$, $\esY=(Y,\beta)$ and any morphism $f\colon X\to Y$ of $\esCalC$, the \emph{defect} of $f$ is
+\[
+|f|:=\sup_{\omega\in\Omega}\,d\bigl(\beta_\omega\circ f^{\otimes k_\omega},\ f\circ\alpha_\omega\bigr)\in[0,\infty].
+\]
+\end{Definition}
+A stochastic magma is a structure for one operation of arity $(1,1)$ in $\esSubStoch$, and a simulation of cost $c$ is a total morphism of defect at most $c$. Other signatures: an inference rule with $n$ premises has arity $(0,n)$, or $(1,n-1)$ with the major premise as operator; a reaction with a catalyst and $b$ reactants has arity $(1,b)$; mutation and decay have arity $(0,1)$. The split into operators and operands is used only in \cref{sec:genorg}.
+
+\begin{Proposition}[the normed category of structures \esTag{P, N}]\label[proposition]{prop:normed} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item $|\esId|=0$, $|g\circ f|\le|g|+|f|$ and $|f\otimes f'|\le|f|+|f'|$, where $\esX\otimes\esX'$ has the operations $\alpha_\omega\otimes\alpha'_\omega$ up to the shuffle of tensor factors. Hence $\Omega$-structures in $\esCalC$ with the morphisms of their carriers form a category $\esStr_\Omega(\esCalC)$ with a subadditive norm, a normed (weighted) category in the sense of \cite{Law73,Gra07}, and the infimum of $|f|$ over any class of morphisms that contains identities and is closed under composition is a Lawvere metric on structures. The class matters: a zero morphism has defect $0$, so over all morphisms of $\esSubStoch$ the infimum vanishes identically \esTag{N}; to compare structures it is taken over total copyable monomorphisms, as in \cref{prop:cat}.
+\item A strong symmetric monoidal functor $L\colon\esCalC\to\esCalC'$ that preserves classical objects with their comonoids and does not increase $d$ induces a functor $\esStr_\Omega(\esCalC)\to\esStr_\Omega(\esCalC')$ with $|Lf|\le|f|$. An arity-preserving map of signatures $\Omega'\to\Omega$ induces a reduct functor $\esStr_\Omega(\esCalC)\to\esStr_{\Omega'}(\esCalC)$ that does not increase defects.
+\item $\esSupp\colon\esSubStoch\to\esRel$ and the inclusion $\esRel\to\esTrop$ are functors as in (ii). The map $-\ln\colon\esSubStoch\to\esTrop$ is lax and not a functor: for $u\colon X\esKto Y$ and $v\colon Y\esKto Z$ with $Y$ finite,
+\[
+-\ln(v\circ u)\ \le\ (-\ln v)\circ(-\ln u)\ \le\ -\ln(v\circ u)+\ln|Y|\qquad\text{entrywise.}
+\]
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) Write $k=k_\omega$. By (B2) and (B3),
+$d(\gamma_\omega g^{\otimes k}f^{\otimes k},\,gf\alpha_\omega)\le d(\gamma_\omega g^{\otimes k}f^{\otimes k},\,g\beta_\omega f^{\otimes k})+d(g\beta_\omega f^{\otimes k},\,gf\alpha_\omega)\le|g|+|f|$. The tensor statement is (B3) for $\otimes$ and naturality of the symmetry. (ii) $L$ commutes with composition, and with tensor powers up to coherence isomorphisms; composing both arguments of $d$ with the same isomorphism does not change it. (iii) A sum of nonnegative numbers is positive exactly when one of them is, and lies between its largest term and $|Y|$ times its largest term.
+\end{proof}
+\begin{Proposition}[finite-tree bound \esTag{P, N}]\label[proposition]{prop:tree}
+Let $t$ be a term over $\Omega$ in which each of $n$ variables occurs once, with $m_\omega(t)$ occurrences of the symbol $\omega$ and $m(t)=\sum_\omega m_\omega(t)$ internal nodes, and let $\alpha_t\colon X^{\otimes n}\to X$ and $\beta_t\colon Y^{\otimes n}\to Y$ be its interpretations in $\esX$ and $\esY$. For every morphism $f\colon X\to Y$,
+\[
+d\bigl(\beta_t\circ f^{\otimes n},\ f\circ\alpha_t\bigr)\ \le\ \sum_\omega m_\omega(t)\,|f|_\omega\ \le\ m(t)\,|f| ,
+\]
+where $|f|_\omega$ is the defect of $f$ at $\omega$. If $f$ is copyable, the same holds for terms with repeated variables. In $\esSubStoch$ the statement reads $e^{-m(t)|f|}\,f_*\alpha_t(\bar x)\le\beta_t\bigl(f^{\otimes n}(\bar x)\bigr)$.
+\end{Proposition}
+\begin{proof}
+Induction on $t$. For $t=\omega(t_1,\dots,t_k)$ with $t_i$ in $n_i$ variables, (B2) and (B3) give, through the intermediate morphism $\beta_\omega f^{\otimes k}\bigotimes_i\alpha_{t_i}$,
+\[
+d\Bigl(\beta_\omega\textstyle\bigotimes_i\beta_{t_i}f^{\otimes n_i},\ f\alpha_\omega\bigotimes_i\alpha_{t_i}\Bigr)\ \le\ \sum_id\bigl(\beta_{t_i}f^{\otimes n_i},\,f\alpha_{t_i}\bigr)+d\bigl(\beta_\omega f^{\otimes k},\,f\alpha_\omega\bigr).
+\]
+A copyable $f$ commutes with the copy maps that repeat a variable.
+\end{proof}
+The target reproduces each finite derivation of the source with at least the fraction $e^{-m|f|}$ of its weight: one-step fidelity compounds additively in cost along a derivation, and no faster. The bound concerns a fixed finite tree. It does not extend to conditioned or normalized quantities, such as the stationary populations of \cref{thm:vital} below the threshold, so hypotheses about fidelity over many generations are separate from one-step fidelity (\cref{sec:tests}).
+
+The three readings of \cref{sec:magmas} are three bases, joined by two functors and one lax functor. The next subsection supplies the missing path between probability and cost.
+
+\subsubsection{Readings and Genealogies}\label{sec:readings}
+
+In this subsection the signature $\Omega$ is countable. Let $R$ be a commutative $\omega$-continuous semiring \cite{GKT07}: naturally ordered, with suprema of increasing sequences, hence countable sums, that are preserved by $+$ and $\times$. Examples are the Boolean semiring; $\esN^\infty=\esN\cup\{\infty\}$; $[0,\infty]$ with $+$ and $\times$ (mass); the tropical semiring $([0,\infty],\min,+)$; the Viterbi semiring $([0,1],\max,\times)$; every commutative quantale; and, for $\beta\in(0,\infty)$, the semiring $R_\beta:=([0,\infty],\oplus_\beta,\times)$ with $a\oplus_\beta b:=(a^\beta+b^\beta)^{1/\beta}$.
+
+An \emph{$R$-weighted $\Omega$-structure with food} on a countable set $X$ consists of weights $\alpha_\omega(z\mid\bar x)\in R$ and $\phi(z)\in R$. Its production operator on $R^X$, in which every sum is countable because $\Omega$ and $X$ are, is
+\[
+T(\sigma)(z):=\phi(z)+\sum_{\omega\in\Omega}\ \sum_{\bar x\in X^{k_\omega}}\alpha_\omega(z\mid\bar x)\,\sigma(x_1)\cdots\sigma(x_{k_\omega}).
+\]
+A \emph{genealogy} of $z$ is a finite tree: either a leaf $\mathrm{food}(z)$, of weight $\phi(z)$, or a node $(\omega,\bar x,z)$ whose children are genealogies $t_i$ of the $x_i$, of weight $\alpha_\omega(z\mid\bar x)\prod_iw(t_i)$. Let $\mathcal T(z)$ be the set of genealogies of $z$. Let $V$ consist of a variable $\mathsf f_z$ for each element and a variable $\mathsf r_{\omega,\bar x,z}$ for each elementary interaction, and let $\esN^\infty[[V]]$ be the semiring of formal power series in the commuting variables $V$. The \emph{genealogy series} of $z$ is
+\[
+\Gamma(z):=\sum_{t\in\mathcal T(z)}m(t)\ \in\esN^\infty[[V]],
+\]
+where the monomial $m(t)$ records the leaves and nodes of $t$ with multiplicity.
+
+\begin{Proposition}[one genealogy, many readings \esTag{P, N}; freeness \esTag{S}]\label[proposition]{prop:genealogy} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item $T$ has a least fixed point, $\sigma_0=\sup_nT^n(0)$, and it is the sum over genealogies: $\sigma_0(z)=\sum_{t\in\mathcal T(z)}w(t)$ for every $z$.
+\item $\Gamma$ is the least fixed point of the production operator with weights $\mathsf f_z$ and $\mathsf r_{\omega,\bar x,z}$, and $\sigma_0=\mathrm{ev}\circ\Gamma$ for the unique $\omega$-continuous homomorphism $\mathrm{ev}\colon\esN^\infty[[V]]\to R$ with $\mathsf f_z\mapsto\phi(z)$ and $\mathsf r_{\omega,\bar x,z}\mapsto\alpha_\omega(z\mid\bar x)$.
+\item If $h\colon R\to R'$ is an $\omega$-continuous homomorphism, then $h\circ\sigma_0[\phi,\alpha]=\sigma_0[h\circ\phi,h\circ\alpha]$.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) $T$ is $\omega$-continuous, and by induction on $n$, using distributivity over countable sums, $T^n(0)(z)$ is the sum of $w(t)$ over the genealogies of $z$ of height at most $n$. (ii) The first statement is (i) in $\esN^\infty[[V]]$. Since $V$ is countable, that semiring is the commutative $\omega$-continuous semiring freely generated by $V$ \cite{GKT07}, where the same series is the provenance of a datalog query (free $\omega$-continuous algebras are described in general in \cite{EK19}), and a continuous homomorphism commutes with production operators and with suprema. (iii) follows from (i).
+\end{proof}
+
+\begin{Corollary}[comparison of readings \esTag{P, N}]\label[corollary]{cor:readings} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item $\esSupp\colon[0,\infty]\to\{0,1\}$ is a continuous homomorphism: the support of the least stationary mass is the abiotic closure.
+\item $-\ln$ is an isomorphism from the Viterbi semiring to the tropical semiring: the cost of the cheapest genealogy is the surprisal of the most probable one.
+\item $a\mapsto a^\beta$ is an isomorphism $R_\beta\to R_1$. Hence the $R_\beta$-reading $\sigma_0^{(\beta)}$ of $(\phi,\alpha)$ is the $\beta$-th root of the mass reading of the tempered weights $(\phi^\beta,\alpha^\beta)$, and $\sigma_0^{(\beta)}(z)=\bigl(\sum_{t\in\mathcal T(z)}w(t)^\beta\bigr)^{1/\beta}$, the $\ell^\beta$-norm of the family of genealogy weights (a quasi-norm when $\beta<1$).
+\item $\sigma_0^{(\beta)}(z)$ decreases to $\max_tw(t)$, the Viterbi reading when the weights lie in $[0,1]$, as $\beta\to\infty$, whenever it is finite for some $\beta$; and
+\[
+\max_tw(t)\ \le\ \sigma_0^{(\beta)}(z)\ \le\ N_z^{1/\beta}\,\max_tw(t)
+\]
+if $z$ has $N_z<\infty$ genealogies of nonzero weight.
+\end{enumerate}
+\end{Corollary}
+Global tempering is thus a path of semirings from mass ($\beta=1$) to cost ($\beta=\infty$), the Maslov dequantization of \cref{sec:magmas} in closed form; tokenwise temperature is not of this kind. \Cref{prop:genealogy}(iii) has no analogue for the other fixed points of $T$: they are not sums over genealogies, and they depend on the reading (\cref{prop:nolunch,thm:mixed}). The abiotic part of a structure is functorial in the reading; the living part is not.
+
+\subsubsection{Organizations over a Complete Lattice}\label{sec:genorg}
+
+\begin{Theorem}[organization lattices, general form \esTag{P}]\label[theorem]{thm:genlattice}
+Let $L$ be a complete lattice and $G\colon L\times L\to L$ a monotone map. Put $\Pi(S):=G(S,S)$ and $\Phi(C):=\mu M.\,G(C,M)$. Then $\esFix(\Pi)$ and $\esFix(\Phi)$ are complete lattices, $\esFix(\Phi)\subseteq\esFix(\Pi)$, both have the least element $\mu S.\,\Pi(S)$, and the greatest element of $\esFix(\Phi)$ is $\nu C.\,\mu M.\,G(C,M)\le\nu S.\,\Pi(S)$.
+\end{Theorem}
+\begin{proof}
+The proof of \cref{thm:lattice} uses only monotonicity and the Knaster--Tarski theorem.
+\end{proof}
+For a $Q$-weighted $\Omega$-structure with food $F\in Q^X$ over a commutative quantale $Q$, take $L=Q^X$ and
+\[
+G_F(C,M)(z):=F(z)\ \vee\bigvee_{\omega,\,\bar x,\,\bar y}\alpha_\omega(z\mid\bar x;\bar y)\otimes\bigotimes_{i\le a_\omega}C(x_i)\otimes\bigotimes_{j\le b_\omega}M(y_j).
+\]
+With $Q=\{0,1\}$ and one operation of arity $(1,1)$ this is \cref{sec:org}. In the Lawvere quantale $F$ is a price list for food, $\alpha$ a list of interaction costs, the least fixed point is the minimal assembly cost $d_F$ of \cref{sec:magmas}, which Knuth's generalization of Dijkstra's algorithm computes \cite{Knu77} \esTag{N}, and a fixed point of $\Pi_F$ is a self-consistent price system: every item costs the cheaper of its food price and its cheapest production from parts at current prices.
+When $L$ is itself a unital quantale, not necessarily commutative, and $G(C,M)=F\vee C\otimes M$, as for sets of words under concatenation, the grounded closure has the closed form
+\[
+\Phi(C)=\bigvee_{n\ge0}C^{\otimes n}\otimes F ,
+\]
+finitely many operators applied to food \esTag{P}: the right-hand side is a pre-fixed point of $M\mapsto F\vee C\otimes M$ because $\otimes$ distributes over joins, and it lies below every pre-fixed point by induction on $n$.
+
+\begin{Proposition}[uniformly positive costs \esTag{P, N}]\label[proposition]{prop:nolunch}
+Consider the Lawvere quantale.
+\begin{enumerate}[label=(\roman*)]
+\item If every interaction cost is at least some $c>0$, then $\Pi_F$ has exactly one fixed point, $d_F$. Equivalently: in the Viterbi reading of a structure in $\esSubStoch$ whose interaction probabilities are all at most $e^{-c}<1$, the organization lattice is trivial.
+\item If $X$ and $\Omega$ are finite and $\Pi_F$ has a fixed point other than $d_F$, there are elements $z_1,\dots,z_k$, $k\ge1$, such that $z_{i+1}$ is a part in a cost-free production of $z_i$ (indices mod $k$).
+\item On a countable carrier positivity of every cost does not suffice and no cycle is needed. Let $X=\{f,a_0,a_1,\dots\}$, with food $f$ at price $0$ and the interactions $a_{n+1}\cdot f\to a_n$ at cost $2^{-n}$. Then $d_F$, infinite on every $a_n$, and $S(f)=0$, $S(a_n)=2^{1-n}$ are both fixed.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) Let $S$ be a fixed point. As numbers, $S\le d_F$ pointwise, since $d_F$ is least in the order of $Q$. Suppose $D:=\{z:S(z)<d_F(z)\}$ is nonempty, put $m:=\inf_DS$ and choose $z\in D$ with $S(z)<m+c/2$. Since $S(z)<d_F(z)\le F(z)$, some interaction producing $z$ has $\mathrm{cost}+\sum S(\mathrm{parts})<\min\bigl(m+c/2,\,d_F(z)\bigr)$. If no part lies in $D$, this sum equals $\mathrm{cost}+\sum d_F(\mathrm{parts})\ge d_F(z)$, a contradiction. Otherwise some part $p\in D$ has $S(p)<m+c/2-c<m$, again a contradiction. (ii) Let $S\ne d_F$ be a fixed point and let $z_1$ minimize $S$ on $D$. By finiteness some production of $z_1$ attains $S(z_1)$, and as in (i) it has a part $p\in D$. Then $S(p)\le S(z_1)-\mathrm{cost}$, and minimality forces $\mathrm{cost}=0$ and $S(p)=S(z_1)$. So $p$ is again a minimizer; iterate, and use finiteness of $D$. (iii) $S(a_n)=2^{-n}+S(a_{n+1})+S(f)$.
+\end{proof}
+With a cost-free cycle the lattice returns. When $a\cdot f=a$ costs $0$, the replicase of \cref{ex:boolean} has the fixed points $S(a)=t$ for every $t\in[0,\infty]$, of which the two of the Boolean reading are the endpoints, and it has one fixed point when the interaction costs any $c>0$ \esTag{N}. In a frame, where $\otimes=\wedge$ is idempotent, every cycle is free in this sense: in $([0,1],\max,\min)$ a replicase of strength $0.9$ has the fixed points $a\mapsto t$ for every $t\le0.9$ \esTag{N}. In finite structures, self-maintenance in a cost reading is thus carried by cost-free cycles; on infinite carriers summable costs along a chain do the same work, as (iii) shows. In the mass reading, which is not a quantale, persistence has a different source: nonlinearity and a threshold (\cref{thm:mixed}).
+
+\begin{Proposition}[grounded organizations and saturated reaction sets \esTag{P, N}]\label[proposition]{prop:raf}
+Let $(X,\mathcal R,\mathrm{cat},F)$ be a catalytic reaction system in the sense of \cite{HS04}: each reaction $r\in\mathcal R$ has finite sets $A_r,B_r\subseteq X$ of reactants and products and a set $\mathrm{cat}(r)\subseteq X$ of catalysts, and $F\subseteq X$ is the food set. Regard it as a structure in $\esRel$ with one operation of arity $(1,|A_r|)$ for each reaction: $\alpha_r(z\mid x;\bar y)$ holds when $x\in\mathrm{cat}(r)$, $\bar y$ enumerates $A_r$ and $z\in B_r$. For $C\subseteq X$ let $\mathcal R[C]:=\{r:\ A_r\subseteq C,\ \mathrm{cat}(r)\cap C\neq\emptyset\}$, let $\esCl_{\mathcal R'}(F)$ be the closure of $F$ under the reactions of $\mathcal R'\subseteq\mathcal R$, and call $\mathcal R'$ \emph{saturated} if $\mathcal R'=\mathcal R[\esCl_{\mathcal R'}(F)]$.
+\begin{enumerate}[label=(\roman*)]
+\item $C\mapsto\mathcal R[C]$ is an order isomorphism from the lattice $\esFix(\Phi_F)$ of grounded organizations onto the saturated sets, with inverse $\mathcal R'\mapsto\esCl_{\mathcal R'}(F)$.
+\item Every nonempty saturated set is a RAF set. Every RAF set is contained in the saturated set $\mathcal R[S^*]$, where $S^*:=\nu C.\,\mu M.\,G_F(C,M)$. Hence $\mathcal R[S^*]$ is the maximal RAF set if it is nonempty, and there is no RAF set if it is empty.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+Here $\Phi_F(C)=\esCl_{\mathcal R_C}(F)$ with $\mathcal R_C:=\{r:\mathrm{cat}(r)\cap C\ne\emptyset\}$. (i) Let $C=\Phi_F(C)$. Every reaction that fires in the construction of $\esCl_{\mathcal R_C}(F)$ has its reactants in $C$, so it lies in $\mathcal R[C]$; hence $C=\esCl_{\mathcal R[C]}(F)$ and $\mathcal R[C]$ is saturated. Conversely let $\mathcal R'$ be saturated and $W:=\esCl_{\mathcal R'}(F)$. Then $W\subseteq\Phi_F(W)$ because $\mathcal R'\subseteq\mathcal R_W$, and $\Phi_F(W)\subseteq W$ because a reaction of $\mathcal R_W$ with reactants in $W$ lies in $\mathcal R[W]=\mathcal R'$. Both maps are monotone and they are mutually inverse. (ii) A reaction of a saturated set has its reactants and a catalyst in the closure, which is the RAF property. If $\mathcal R'$ is a RAF set and $W:=\esCl_{\mathcal R'}(F)$, then $\mathcal R'\subseteq\mathcal R_W$, so $W\subseteq\Phi_F(W)$ and therefore $W\subseteq S^*$; hence $\mathcal R'\subseteq\mathcal R[W]\subseteq\mathcal R[S^*]$.
+\end{proof}
+For catalytic reaction systems the content of this proposition is known in other terms, and the proof above only translates it. The equation $\Phi_F(C)=C$ is the fixed-point equation that defines the functionally closed RAF sets of chemicals of \cite{Lou23}, where the maximal RAF set is obtained by iterating the same map from the full set of chemicals and the functionally closed sets are arranged in a lattice. On the side of reactions, RAF sets are the nonempty fixed sets of an interior operator \cite{Ste23}, the reduction algorithm of \cite{HS04} is a descending iteration to the greatest of them \esTag{N}, and closed RAF sets are shown in \cite{HSD18} to be chemical organizations, with the converse failing. What the present setting adds is the placement. The alternation $\nu C.\,\mu M$ is \cref{thm:genlattice} for an arbitrary monotone $G$, so the same statement holds for stochastic magmas, for deduction, and over quantales other than $\{0,1\}$, where it grades RAF sets by cost or by strength; and the gap between closed RAF sets and chemical organizations appears as groundedness, the difference between $\esFix(\Phi_F)$ and $\esFix(\Pi_F)$.
+
+\subsubsection{Populations with Mixed Arities}
+
+Let $X$ be finite, let the $\alpha_\omega$ be total kernels in $\esSubStoch$, $\phi\in\esD_1(X)$ with support $F$, and let $\lambda\in(0,1]$ and $p_\omega\ge0$ with $\lambda+\sum_\omega p_\omega=1$. The generation map and the generating function of the number of parents of an individual are
+\[
+\Psi(\mu):=\lambda\,\phi+\sum_{\omega}p_\omega\,\alpha_\omega\bigl(\mu^{\otimes k_\omega}\bigr),\qquad g(m):=\lambda+\sum_\omega p_\omega\,m^{k_\omega}.
+\]
+
+\begin{Theorem}[vital mass is survival probability \esTag{P, N}]\label[theorem]{thm:mixed}
+\begin{enumerate}[label=(\roman*)]
+\item $\Psi$ has a least fixed point $\mu_0$ in $\esD(X)$, with $\esSupp\mu_0=S_0$, the abiotic closure for the active signature $\Omega_+:=\{\omega:p_\omega>0\}$, and $\|\mu_0\|=q$, the least root of $m=g(m)$ in $[0,1]$. $\mu_0(z)$ is the probability that the genealogy of an individual is finite with value $z$, and $q$ is the extinction probability of the Galton--Watson process with offspring generating function $g$ \cite{AN72}.
+\item $q=1$ if and only if the mean arity $\bar k:=\sum_\omega p_\omega k_\omega$ is at most $1$; in that case $\mu_0$ is the only stationary population.
+\item Stationary populations exist. If $\bar k>1$, each of them is $\mu_0+\nu$ with $\nu\ge0$, $\|\nu\|=1-q>0$ and $\nu=\Psi(\mu_0+\nu)-\Psi(\mu_0)$.
+\item The linearization at $0$ of the food-free map $\nu\mapsto\Psi(\mu_0+\nu)-\Psi(\mu_0)$ multiplies the mass of every $\nu\ge0$ by $g'(q)$, which is its spectral radius.
+\end{enumerate}
+\end{Theorem}
+\begin{proof}
+As for \cref{thm:vital}. Totality gives $\|\Psi(\mu)\|=g(\|\mu\|)$, so the masses of $\Psi^n(0)$ follow the iteration of $g$ from $0$, which increases to $q$; and $q=1$ exactly when $g'(1)\le1$, because $g$ is convex with $g(0)=\lambda>0$ \cite{AN72}. Every fixed point dominates $\mu_0$, which gives (ii) and (iii); existence is Brouwer's theorem. For (iv), the derivative is $\nu\mapsto\sum_\omega p_\omega\sum_{i\le k_\omega}\alpha_\omega\bigl(\mu_0^{\otimes(i-1)}\otimes\nu\otimes\mu_0^{\otimes(k_\omega-i)}\bigr)$, of mass $\sum_\omega p_\omega k_\omega q^{k_\omega-1}\|\nu\|$, and a nonnegative matrix with constant column sums has that constant as its spectral radius.
+\end{proof}
+The binary case is $g(m)=\lambda+(1-\lambda)m^2$, $q=\min\bigl(1,\tfrac{\lambda}{1-\lambda}\bigr)$, $g'(q)=2\lambda$ for $\lambda<\tfrac12$. The theorem identifies the vital mass exactly: it is the probability that an ancestry never terminates in food. It depends on the arity law $g$ alone, and \cref{prop:null} carries over: when every operation draws its output from the food law, the stationary population is $\phi$, with $\mu_0=q\,\phi$ and vitality $0$. For mean arity $\bar k<1$ the argument of \cref{prop:stable} gives a contraction of total variation by $\bar k$ and, for two structures whose operations differ by at most $\varepsilon_\omega$ in total variation, the bound $\esTV(\mu,\mu')\le\bigl(\lambda\esTV(\phi,\phi')+\sum_\omega p_\omega\varepsilon_\omega\bigr)/(1-\bar k)$ \esTag{P, N}. A Monte Carlo sample of $20\,000$ genealogies at mean arity $1.6$ gave a share $0.364$ of finite ones against $q=0.362$ \esTag{N}. Parts (i) to (iii), without the support statement, hold verbatim for total kernels on a standard Borel space, where existence of a stationary population needs compactness, for instance weakly continuous kernels on a compact metrizable space \esTag{S}. For non-total kernels $\|\Psi(\mu)\|\le g(\|\mu\|)$ and \cref{rem:caution} applies.
+
+\subsubsection{Diagonal and Recursion in a Base}
+
+Let $X$ be a classical object of a base, $Y$ any object and $E\colon X\otimes X\to Y$ an \emph{evaluation}: $E\circ(a\otimes y)$ is the outcome of the program $a$ on the input $y$. Elements are replaced by states.
+
+\begin{Theorem}[diagonal, base form \esTag{P}]\label[theorem]{thm:gendiag}
+Let $\iota\colon X\to X$ and $\tau\colon Y\to Y$ be morphisms and $a$ a copyable state of $X$ such that
+\[
+E\circ(a\otimes\iota)\ =\ \tau\circ E\circ(\esId_X\otimes\iota)\circ\esCpy_X\ \colon X\to Y .
+\]
+Then $\omega:=E\circ(a\otimes\iota a)$ satisfies $\tau\circ\omega=\omega$.
+\end{Theorem}
+\begin{proof}
+Compose with $a$ and use $\esCpy_X\circ a=a\otimes a$: $\omega=\tau\circ E\circ(\esId_X\otimes\iota)\circ(a\otimes a)=\tau\circ\omega$.
+\end{proof}
+
+\begin{Theorem}[recursion, base form \esTag{P}]\label[theorem]{thm:genrec}
+Let $s,p\colon X\otimes X\to X$ satisfy $E\circ(s\otimes\esId_X)=E\circ(\esId_X\otimes p)$, and let $h\colon X\otimes X\to Y$. If a copyable state $d$ of $X$ satisfies $E\circ(d\otimes p)=h\circ\bigl((s\circ\esCpy_X)\otimes\esId_X\bigr)$, then $e:=s\circ(d\otimes d)$ satisfies $E\circ(e\otimes\esId_X)=h\circ(e\otimes\esId_X)$.
+\end{Theorem}
+\begin{proof}
+$E(e\otimes\esId)=E(s\otimes\esId)(d\otimes d\otimes\esId)=E(\esId\otimes p)(d\otimes d\otimes\esId)=E(d\otimes p)(d\otimes\esId)=h\bigl((s\,\esCpy\,d)\otimes\esId\bigr)=h(e\otimes\esId)$.
+\end{proof}
+Only the names $a$ and $d$ are copied. $E$, $\iota$, $\tau$, $s$, $p$ and $h$ are arbitrary morphisms, and $Y$ need not be classical. \Cref{thm:diag,thm:rec} are the case $\esCalC=\esSubStoch$, $Y=X$. The arguments are those of Lawvere and Kleene \cite{Law69,Yan03,Kle38}; categorical settings for computability include Turing categories \cite{CH08} and the monoidal computer \cite{Pav12}, which is developed with string diagrams in monoidal categories, and \cite{Rob23} strips the axioms of the diagonal argument down to a substructural setting without weakening or exchange. What the base form adds is the list of instances.
+
+\begin{Corollary}[instances \esTag{P, N}]\label[corollary]{cor:instances}
+In the situation of \cref{thm:gendiag}:
+\begin{enumerate}[label=(\roman*)]
+\item ($\esRel$) $\omega$ is a subset of $Y$ with $\tau[\omega]=\omega$. If $\tau$ is a fixed-point-free involution, such as negation on truth values, then $\omega$ is a union of orbits: no verdict, or both.
+\item ($\esSubStoch$) \Cref{cor:mortal,cor:coin}.
+\item ($\esTrop$) $\omega$ is a cost profile with $\min_y[\omega(y)+\tau(y'\mid y)]=\omega(y')$ for all $y'$. If every entry of $\tau$ is at least $c>0$, then $\omega\equiv\infty$.
+\item ($\esCPm$, classical names and quantum outputs) Let $X=\mathbb C^n$ and $Y=M_d(\mathbb C)$. Then $E$ is a table of subnormalized states $E(x,y)$, $\tau$ is a quantum operation and $\omega=E(a,\iota(a))$ satisfies $\tau(\omega)=\omega$. If $\tau$ is a channel with a unique invariant state $\rho_*$, then $\omega=p\,\rho_*$ with $p\in[0,1]$; if $\tau$ decreases the trace of every nonzero state, then $\omega=0$; if $\tau$ is conjugation by a unitary $U$, then $\omega$ commutes with $U$.
+\item Copyability cannot be dropped: in $\esSubStoch$ there are $E$, $\tau$ and a mixed state $a=\tfrac12(\delta_0+\delta_1)$ that satisfy the hypothesis while $\tau_*\omega\neq\omega$.
+\end{enumerate}
+\end{Corollary}
+\begin{proof}
+(i) to (iv) are \cref{thm:gendiag} read in each base; in (iii) $\min\omega\ge\min\omega+c$, and in (iv) a nonzero invariant positive operator normalizes to an invariant state. (v) Take $X=\{0,1,2\}$, $\iota=\esId$, a total $\tau$ with stationary distribution $\pi$ and a distribution $w=\pi+\delta$ close to $\pi$. Put $E(0,0)=E(1,0)=\pi$, $E(1,1)=w$, $E(0,1)=2\tau_*w-w$ and $E(0,2)=E(1,2)=\tau_*E(2,2)$. The hypothesis holds for $a=\tfrac12(\delta_0+\delta_1)$, while $\omega=\tfrac12\pi+\tfrac12\tau_*w$ and $\tau_*\omega-\omega=\tfrac12\tau_*(\tau_*\delta-\delta)$, which is nonzero for generic $\delta$.
+\end{proof}
+Part (iv) shows that the absence of cloning does not obstruct the diagonal argument as long as names are classical data and only outputs are quantum, and (v) that classical mixtures of names fail. The proof of \cref{thm:gendiag} uses less than a classical object: one morphism that clones the name.
+
+\begin{Proposition}[clonable names; quantum names are mortal \esTag{P, N}]\label[proposition]{prop:qnames} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Let $X$ be any object of a base and $\Delta\colon X\to X\otimes X$ any morphism. \Cref{thm:gendiag,thm:genrec} hold with $\Delta$ in place of $\esCpy_X$ for all states $a$ and $d$ with $\Delta\circ a=a\otimes a$ and $\Delta\circ d=d\otimes d$.
+\item In $\esCPm$ let one operation $\Delta$ clone two names of weight $p\in(0,1]$, that is, $\Delta(p\rho_i)=p\rho_i\otimes p\rho_i$ for density operators $\rho_1\neq\rho_2$, and let $f=\|\sqrt{\rho_1}\sqrt{\rho_2}\|_1$ be their root fidelity. Then $p\le1/(1+f)$. In particular names of weight $1$ have orthogonal supports \cite{BCFJS96}: they are classical data.
+\item For pure states $\psi_1,\psi_2$ with overlap $f<1$ the bound is attained: the operation $\Delta=K\,\cdot\,K^{*}$ with $K\psi_i=\sqrt p\,\psi_i\otimes\psi_i$ is trace-nonincreasing exactly when $p\le1/(1+f)$. With these names the hypothesis of \cref{thm:gendiag} is satisfiable with $\omega\neq0$.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) The proofs use only $\esCpy_X\circ a=a\otimes a$ and $\esCpy_X\circ d=d\otimes d$. (ii) By linearity $\Delta(\rho_i)=p\,\rho_i\otimes\rho_i$. Complete $\Delta$ to a channel by a flag that records failure; it has weight $1-p$ on both states. Root fidelity does not decrease under channels, is multiplicative for tensor products and additive for direct sums, so $f\le p\,f^2+(1-p)$, that is, $(1-f)\bigl(1-p\,(1+f)\bigr)\ge0$. (iii) In the basis $\psi_1,\psi_2$ the condition $K^{*}K\le1$ reads
+$p\bigl(\begin{smallmatrix}1&f^2\\ f^2&1\end{smallmatrix}\bigr)\le\bigl(\begin{smallmatrix}1&f\\ f&1\end{smallmatrix}\bigr)$, which holds if and only if $1-p\ge f\,(1-pf)$. For the last claim let $E$ identify the name by unambiguous discrimination and apply to its second argument a program chosen by the outcome; the first program measures in the dual basis of $\psi_1,\psi_2$ and prepares a state invariant under $\tau$, or the image under $\tau$ of an output of the second program.
+\end{proof}
+Names that are present with certainty are therefore classical, and a name can be a non-orthogonal quantum state only if it is mortal: it is present with probability at most $1/(1+f)$, the efficiency of probabilistic cloning, which exists for linearly independent states only \cite{DG98}. This is the counterpart for names of \cref{cor:mortal}. Universal evaluations with such names, that is, parameters $s$ and $p$ as in \cref{thm:genrec} on a noncommutative carrier, are open.
+
+\subsubsection{Evocation and Universality}
+
+\begin{Proposition}[evocation in general \esTag{P, S, N}]\label[proposition]{prop:genevoc} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item On measures, the distance of \cref{def:evoc} is the hom-distance between states in the base of measurable kernels (\cref{ex:bases}(d)), and its analogue in $\esCPm$ is the max-relative entropy. For probability measures on any measurable space and $c>0$, $d(\pi,\mu)\le c$ if and only if $\pi=e^{-c}\mu+(1-e^{-c})\rho$ for a probability measure $\rho$, and $d(\pi,\mu)$ is the Rényi divergence of order $\infty$ of $\mu$ from $\pi$ \cite{vEH14}.
+\item Let $\mu,\pi$ be probability measures on sequences $x_1x_2\cdots$ over a standard Borel alphabet, with conditional laws $\mu_t,\pi_t$ of $x_t$ given $x_{<t}$, and let $d(\pi,\mu)=c<\infty$. Then for every $n$, with $\mu|_n$ the law of $x_{\le n}$,
+\[
+\begin{aligned}
+\sum_{t\le n}\ln\frac{d\mu_t}{d\pi_t}(x_t\mid x_{<t})&=\ln\frac{d\mu|_n}{d\pi|_n}(x_{\le n})\ \le\ c\qquad\text{$\mu$-almost surely,}\\
+\sum_{t\le n}\esE_\mu\esKL(\mu_t\,\|\,\pi_t)&=\esKL\bigl(\mu|_n\,\|\,\pi|_n\bigr)\ \le\ c .
+\end{aligned}
+\]
+\item \Cref{thm:open} holds over any measurable alphabet with at least two points: split the alphabet into two measurable parts and let $\bar x_n$ lie in the part of smaller conditional probability given $\bar x_{<n}$. Then $\pi$ gives probability at most $2^{-n}$ to the first $n$ choices of parts, so $d(\pi,\delta_{\bar x})=\infty$.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) $\rho:=(\pi-e^{-c}\mu)/(1-e^{-c})$. (ii) is the chain rule for densities and for relative entropy, with $\ln\frac{d\mu|_n}{d\pi|_n}\le c$. (iii) is the proof of \cref{thm:open}.
+\end{proof}
+
+\begin{Proposition}[universal structures; the jump \esTag{P}]\label[proposition]{prop:genuniv} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item For every finite signature $\Omega$ there is an $\Omega$-structure $\esU_\Omega$ in $\esSubStoch$ on $\{0,1\}^*$, with $\alpha_\omega(w_1,\dots,w_k)$ the output law of the program $w_1$ on the input $\langle\omega,w_2,\dots,w_k\rangle$, into which every lower semicomputable $\Omega$-structure on a decidable set of strings embeds by a computable injective homomorphism.
+\item \Cref{thm:universal} and (i) relativize to every oracle $A$, giving $\esU^A$ and $\esU^A_\Omega$.
+\item The interaction of $\esMM$ is computable relative to the halting problem, so $\esMM$ embeds in $\esU^{\emptyset'}$. It embeds computably in $\esU$ if and only if its interaction is lower semicomputable.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) As in \cref{thm:universal}(b): by the recursion theorem there is $e$ such that the program $s(e,y_1)$ on the input $\langle\omega,s(e,y_2),\dots,s(e,y_k)\rangle$ outputs $s(e,z)$ with probability $\beta_\omega(z\mid y_1,\dots,y_k)$; put $f(y):=s(e,y)$, which is injective by the choice of $s$ in \cref{thm:universal}. (ii) The proofs use only the enumeration and parameter theorems. (iii) The values of a lower semicomputable semimeasure are computable relative to $\emptyset'$, uniformly, and $M$ is positive, so the conditionals $M(z\bot\mid u\,y)$ are computable relative to $\emptyset'$; apply (ii). If $f$ is a computable embedding into $\esU$ then $(u\cdot y)(z)=\bigl(f(u)\cdot f(y)\bigr)(f(z))$ is lower semicomputable, and the converse is \cref{thm:universal}(b).
+\end{proof}
+The interaction of $\esMM$ is not computable (\cref{prop:Mint}), and the full conditional of $M$ is not lower semicomputable \cite{LH15}. Whether the sub-family $M(z\bot\mid u\,y)$ that defines $\esMM$ is lower semicomputable, so that $\esMM$ embeds computably in $\esU$, or not, so that $\esMM$ lies strictly one jump above $\esU$, is left open \esTag{C}. Turing categories \cite{CH08} axiomatize universal application in cartesian restriction categories, where every state is copyable; $\esU$ is a universal application in a base where only names are. A theory of such objects in an arbitrary base is open, and so are evocative structures (\cref{def:evocative}) over bases other than $\esSubStoch$.
+
+\subsection{The House}\label{sec:house}
+
+\subsubsection{The Category and Its Universal Objects}
+For a class $\mathcal K$ of kernels and a class $\mathcal P$ of processes, call a magma \emph{reflexive for} $\mathcal K$ as in \cref{def:rep}, possibly at a uniform cost, and \emph{evocative for} $\mathcal P$ if it is the prefix magma of a semimeasure $\pi$ with $\mathcal P\subseteq\esEv(\pi)$. Let $\esSMag^{\mathrm R}$, $\esSMag^{\mathrm E}$ and $\mathsf{Evoc}$ be the full subcategories of $\esSMag$ on the magmas with the first property, the second, and both, for the computable kernels and processes. Neither property implies the other, and both depend on the class (\cref{tab:classes}).
+
+\begin{table}[H]
+\caption{Reflexivity and evocation are relative to a class of kernels and a class of processes.}\label{tab:classes}
+\centering\small
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}>{\raggedright\arraybackslash}p{0.27\fulllength} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Magma & reflexive for & evocative for \\
+\midrule
+Hilbert system, reaction network, genetic algebra & few kernels & not the prefix magma of a semimeasure \\
+Bayes mixture with positive weights over a countable class $\mathcal P$, for instance of i.i.d.\ sources & few kernels; for i.i.d.\ sources not the identity, even at a uniform cost & $\mathcal P$, each member at cost $\ln(1/w)$; in general the processes at finite distance from the mixture \\
+combinatory algebra; $\esU$ & the partial computable functions; the lower semicomputable kernels & not given by a semimeasure \\
+$\esMM$ & the lower semicomputable kernels, at cost $c_0$ & the lower semicomputable semimeasures \\
+trained language model \esTag{E} & a large class, approximately & a large class, approximately, within a finite context \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\paragraph{Housing statement} Every computable stochastic magma embeds in $\esU$ (\cref{thm:universal}) and has an injective deterministic simulation of defect at most $c_0$ into $\esMM$ (\cref{cor:compile}). So every computable chemistry, population, learner and formal system is an object of $\esSMag$, a closed subset of $\esU$, and a region of $\esMM$ at bounded distance; their organizations transport along these maps by \cref{lem:transport}. Three metric levels coexist: on texts within a model \cite{BTV21,GV24}, on models (\cref{def:evoc}), and on media (\cref{prop:cat}). \Cref{sec:general} extends the house along three axes, to other bases, signatures and readings; the statements of the present section are for stochastic magmas. \Cref{tab:dict} is the resulting dictionary.
+
+\begin{table}[H]
+\caption{One structure, three readings.}\label{tab:dict}
+\centering\small
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabularx}{\fulllength}{@{}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Structure & Life & Cognition & Mathematics \\
+\midrule
+expression & molecule, genome & percept, belief, thought & formula, proof term \\
+$x\cdot y$ & catalysis, reproduction & inference, update & modus ponens, application \\
+food $F$ & nutrients & evidence & axioms \\
+$S_0$ ($\mu\mu$) & abiotic chemistry & grounded belief & theorems \\
+$\nu\mu$ fixed point & metabolism, catalytic loop & self-sustaining model & excluded by well-foundedness \\
+mass defect & death & surprise & refutation, divergence \\
+conditioning & natural selection & Bayesian update & proof checking \\
+price of a name, $c$ nats & logarithmic selective load; at most $c$ selective deaths & regret, at most $c$ & serial search, $e^{c}$ trials \\
+diagonal & self-reproduction & limits of self-prediction & incompleteness \\
+open-endedness & arms races & novelty & towers of theories \\
+\bottomrule
+\end{tabularx}
+\end{adjustwidth}
+\end{table}
+
+\subsubsection{Mathematics}
+\begin{Proposition}[theories \esTag{P}]\label[proposition]{prop:theories}
+Let $\mathcal H$ be a Hilbert system with formulas $L$, axioms $F$ and modus ponens, and $\mathbb D_{\mathcal H}$ its magma (\cref{tab:examples}). (i) The theories of $\mathcal H$ are the closed sets containing $F$; the set of theorems is $S_0$, the unique inert organization. (ii) A translation $f\colon L\to L'$ commuting with implication is a simulation of cost $0$, and the preimage of a theory that contains $f(F)$ is a theory. (iii) If $\mathcal H$ is recursively axiomatized, $\mathbb D_{\mathcal H}$ embeds in $\esU$.
+\end{Proposition}
+\begin{proof}
+(i) $\Pi_F(S)=F\cup\{z:\exists y\in S,\ (y\to z)\in S\}$. (ii) $f_*(x\cdot y)\le f(x)\cdot f(y)$, with strict inequality possible when $f(x)$ is an implication and $x$ is not; then use \cref{lem:transport}. (iii) \Cref{thm:universal}.
+\end{proof}
+Axioms are food and theorems are the abiotic closure. Rule formats with several premises use the set-carrier prefix magma, or a signature with one operation for each rule (\cref{def:omega}). Mathematics as derivation is thus the inert regime of the same structure whose non-inert regime is life. In particular the deduction magma of any recursively axiomatized foundation in which this paper can be formalized is a closed subset of $\esU$: the house contains a derivational copy of its own theory.
+
+\begin{Proposition}[the mathematics of a medium \esTag{P}]\label[proposition]{prop:asm}
+Let $\esRep(\esX)$ contain the identity and be closed under composition. Call a pair $(|A|,E_A)$ with $E_A\colon|A|\to\mathcal P(X)\setminus\{\emptyset\}$ an assembly, and say that $p\in X$ tracks $f\colon|A|\to|B|$ with reliability $\theta$ if $(p\cdot x)\bigl(E_B(f(a))\bigr)\ge\theta$ for all $a$ and $x\in E_A(a)$. (i) Reliabilities multiply under composition. Hence, with $r(f)$ the supremum of the reliabilities of the trackers of $f$, the functions with $r(f)>0$ are the arrows of a category normed by $-\ln r$, and those tracked with reliability $1$ form a category $\esAsm(\esX)$. (ii) $\esAsm(\esU)=\esAsm(\mathcal K_1)$, the assemblies over Kleene's first algebra; its ex/reg completion is the effective topos \cite{Hyl82,vO08}.
+\end{Proposition}
+\begin{proof}
+(i) If $r$ represents the composite of $x\mapsto p\cdot x$ and $y\mapsto q\cdot y$, then $(r\cdot x)(E_C)\ge\sum_{y\in E_B}(p\cdot x)(y)\,\theta'\ge\theta\theta'$. (ii) A deterministic program is a probabilistic one. Conversely, if $p$ halts with probability $1$ with output in $E_B(f(a))$, every halting run has positive probability, so its output lies in $E_B(f(a))$; dovetailing over finite coin sequences finds one deterministically.
+\end{proof}
+At certainty the universal magma houses exactly the constructive mathematics of the effective topos. Below certainty the grading is not vacuous: it collapses when outputs can be checked from what the tracker is given, and it need not collapse otherwise.
+
+\begin{Proposition}[amplification needs a uniform verifier \esTag{P, N}]\label[proposition]{prop:verifier} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item In $\esU$, let $p$ track $f\colon|A|\to|B|$ and let $V\subseteq X\times X$ be decidable, such that $V(x,z)$ implies $z\in E_B(f(a))$ whenever $x\in E_A(a)$, and $(p\cdot x)\{z:V(x,z)\}\ge\theta>0$ for every realizer $x$. Then $f$ is tracked with reliability $1$.
+\item Without such a $V$ amplification can fail, even when every set $E_B(b)$ is decidable. Let $E_A(0)=E_A(1)=\{x\}$, $E_B(i)=\{i\}$ and $f(i)=i$. A fair coin tracks $f$ with reliability $\tfrac12$, and no tracker does better.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) Dovetail independent runs of $p$ on $x$ and output the first $z$ with $V(x,z)$. Each run yields such a $z$ with probability at least $\theta$, independently, so almost surely one of them does, and its output lies in $E_B(f(a))$. Dovetailing is needed because a failed run may diverge silently; if failures are visible, serial retry suffices and is the construction of \cref{prop:select}. (ii) A tracker sees only $x$. If it outputs $i$ with probability $p_i$, its reliability is $\min(p_0,p_1)\le\tfrac12$.
+\end{proof}
+Generation with verification is the case with a uniform verifier, and (ii) shows that the grading does not collapse in general: reliability is an invariant of a function between assemblies that amplification cannot always remove. The same example obstructs the naive form of a graded tripos. Grade the entailment between predicates, which are families of sets of realizers, by the best reliability of a tracker. Over the two-point set the predicate $\phi(i)=\{i\}$ is entailed by the constant predicate $\{x\}$ with grade exactly $\tfrac12$, whereas a set of realizers over the one-point set is entailed by $\{x\}$ with grade $0$ or $1$. So no predicate over the point can serve as $\forall_i\,\phi(i)$: universal quantification has no graded adjoint \esTag{P}, and predicates have to carry grades themselves. \esTag{C}: with predicates valued in $[0,1]$ and entailment by expected value, graded assemblies arise from a hyperdoctrine enriched in the quantale $([0,1],\times)$, whose conjunction multiplies reliabilities and is not idempotent, so that the result is not a tripos in the usual sense. The nearest constructions are evidenced frames \cite{CMT21}, combinatory algebras over a monad \cite{CGKM25}, and the evidence-tracked tape semantics of \cite{CS26}, which makes the random tape explicit, obtains a realizability tripos through evidenced frames, and relates it to an extensional semantics of output laws by a probability-one abstraction. How the grading by reliability relates to that construction is open. Internal theorems of the house include the diagonal results of \cref{sec:refl}, hence Gödel, Tarski and Turing \cite{Law69,Yan03}.
+
+\subsubsection{Evolutionary Processes, and Life as an Instance}\label{sec:evolution}
+Selection is not specific to living matter. It acts on every population whose members reproduce with variation, differ in reproductive success and resemble their parents \cite{Lew70,GS09}, and Price's identity holds for every such population \cite{Pri70}. This subsection states the notion in the present setting, separates three levels of which life is the narrowest, and proves three results at the widest level.
+
+\begin{Definition}[evolutionary process]\label[definition]{def:evolution}
+An \emph{evolutionary process} on a countable set $X$ of types is a substochastic kernel $m\colon X\esKto X$, the \emph{reproduction kernel}: $m(x'\mid x)$ is proportional, with one constant for all $x$ and $x'$, to the expected number of viable offspring of type $x'$ of an individual of type $x$ in one generation. Its \emph{fitness} is $w(x):=\|m(x)\|$, its \emph{transmission kernel} is $\kappa(x):=m(x)/w(x)$ where $w(x)>0$, and its \emph{heredity defect} is $h(x):=-\ln\kappa(x\mid x)\in[0,\infty]$. A population $\mu\in\esD_1(X)$ with $\|\mu m\|>0$ is followed by $\mu':=\mu m/\|\mu m\|$. The process is \emph{autonomous} in a magma $\esX$ if there are an injection $D\mapsto e_D$ of $X$ into the carrier of $\esX$, a number $\theta\in(0,1]$ and a kernel $\psi$ with
+\[
+e_D\cdot y=\theta\,(e_{\,\cdot})_*m(D)+(1-\theta)\,\psi(D,y)\qquad\text{for all $D\in X$ and all elements $y$;}
+\]
+by \cref{cor:replicators} the process is then the descendant dynamics of the replicator family $\{e_D\}$, with the fitness acting as viability. It is \emph{living} if moreover, for a food set $F$, the replicators $e_D$ lie in one grounded organization and none of them lies in the abiotic closure $S_0$.
+\end{Definition}
+Lewontin's three conditions become quantities: variation is $\kappa\neq\esId$ on the support of the population, differential fitness is a nonconstant $w$ there, and heredity is a finite defect $h$, measured in nats. The step $\mu\mapsto\mu'$ is the normalized generation map of \cref{rem:caution}, and its normalizer, the mean fitness, is the conditioning of \cref{prop:select}. In an evolutionary process the copying may be done by the medium or by an outside agent: a genetic algorithm copies its strings, and a language model transmits the texts it is shown (\cref{sec:tests}, T2). In an autonomous process the replicators copy themselves, which is von Neumann's condition. In a living process self-copying is in addition organizationally closed: the replicators are produced from food only through operators that are themselves biotic.
+
+\begin{Proposition}[three levels \esTag{P, N}]\label[proposition]{prop:levels} \leavevmode
+\begin{enumerate}[label=(\roman*)]
+\item Every living process is autonomous, and every autonomous process is an evolutionary process. Both inclusions are strict.
+\item Every evolutionary process whose reproduction kernel is lower semicomputable on a decidable set of strings is autonomous in $\esU$.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) The inclusions hold by definition. The identity process on two types is not autonomous in a magma with one element, because its two replicators must be distinct. In the magma on $\{f,a\}$ with $f\cdot f=a$ and $a\cdot y=a$ for both $y$, and food $F=\{f\}$, the element $a$ copies itself on every operand, so the process with one type is autonomous; but $S_0=\{f,a\}$ is the only grounded organization, so it is not living. The replicase of \cref{ex:boolean}, with $a\cdot a=a$ added, is autonomous and living. (ii) $\esU$ has injective parameters by the choice of $s$ in \cref{thm:universal}, and the kernel of \cref{cor:replicators} with $\theta=1$ and $m$ the reproduction kernel is lower semicomputable, hence represented by \cref{thm:universal}(a).
+\end{proof}
+By (ii) a universal medium can supply self-copying for every computable evolutionary process: autonomy is a property of the medium, life a property of the organization in which the replicators sit.
+
+\begin{Proposition}[error threshold in nats \esTag{P, N}]\label[proposition]{prop:threshold}
+Let a master type $0$ have fitness $\sigma>0$ and copying fidelity $\kappa(0\mid0)=Q=e^{-h}$, let every other type have fitness $1$ and never produce the master, and let the transmissions among the other types be arbitrary. Then the frequency $x_t$ of the master in any population obeys
+\[
+x_{t+1}=g(x_t),\qquad g(x):=\frac{\sigma Q\,x}{1+(\sigma-1)\,x}.
+\]
+If $\ln\sigma>h$, then $x_t\to x_*:=\frac{\sigma Q-1}{\sigma-1}\in(0,1]$ for every $x_0\in(0,1]$. If $\ln\sigma<h$, then $x_t\to0$ for every $x_0\in[0,1)$, and for $x_0=1$ as well when $Q<1$.
+\end{Proposition}
+\begin{proof}
+The master receives offspring only from itself, so its share after selection and transmission is $\sigma Q x_t$ divided by the mean fitness $\sigma x_t+1-x_t$. The map $g$ is increasing on $[0,1]$, and
+\[
+g(x)-x=\frac{x\,\bigl(\sigma Q-1-(\sigma-1)x\bigr)}{1+(\sigma-1)x}.
+\]
+If $\sigma Q>1$ then $\sigma>1$, $x_*\in(0,1]$, $g(x_*)=x_*$, and $g(x)-x$ is positive on $(0,x_*)$ and negative on $(x_*,1]$; with monotonicity of $g$ the iterates converge monotonically to $x_*$. If $\sigma Q<1$, the numerator is negative for $x\in(0,1)$ (for $\sigma<1$ because $\sigma Q-1+(1-\sigma)x<\sigma(Q-1)\le0$), so the iterates decrease to a fixed point in $[0,x_0)$, which is $0$; and $g(1)=Q<1$ when $Q<1$.
+\end{proof}
+Inherited information persists exactly when the selective advantage of the master, in nats per generation, exceeds the information its copying loses, in nats per generation. With independent errors at rate $u$ on each of $L$ sites, $Q=(1-u)^L$ and $h=-L\ln(1-u)\ge Lu$, so the information that selection can maintain is bounded by $L<\ln\sigma/(-\ln(1-u))\approx\ln\sigma/u$: Eigen's error threshold \cite{Eig71}. \Cref{prop:tree} states the other side: a lineage keeps at least the fraction $e^{-hk}$ of its probability over $k$ generations, and selection of strength $\ln\sigma$ per generation is what restores it. The model has no back-mutation and an infinite population.
+
+\begin{Proposition}[Price identity and the transmission bound \esTag{S, P, N}]\label[proposition]{prop:price}
+For a population $\mu$ with mean fitness $\bar w:=\sum_x\mu(x)w(x)>0$ and a bounded trait $z\colon X\to\mathbb R$, let $z'(x):=\sum_{x'}\kappa(x'\mid x)z(x')$ be the mean trait of the offspring of $x$, and $\bar z$, $\bar z'$ the means of $z$ under $\mu$ and $\mu'$. Then
+\begin{gather*}
+\bar w\,(\bar z'-\bar z)=\mathrm{Cov}_\mu(w,z)+\esE_\mu\bigl[w\,(z'-z)\bigr],\\
+\bigl|\esE_\mu[w\,(z'-z)]\bigr|\ \le\ \bar w\,\bigl(\sup z-\inf z\bigr)\,\sup_{x}\bigl(1-e^{-h(x)}\bigr).
+\end{gather*}
+\end{Proposition}
+\begin{proof}
+$\bar w\,\bar z'=\esE_\mu[w z']=\esE_\mu[wz]+\esE_\mu[w(z'-z)]$ and $\esE_\mu[wz]=\mathrm{Cov}_\mu(w,z)+\bar w\bar z$; this is Price's identity \cite{Pri70}. For the bound, $z'(x)-z(x)=\sum_{x'\ne x}\kappa(x'\mid x)\bigl(z(x')-z(x)\bigr)$, whose absolute value is at most $(1-\kappa(x\mid x))(\sup z-\inf z)$.
+\end{proof}
+Selection is the covariance term, and the transmission term is bounded by the heredity defect, since $1-e^{-h}\le h$: as the defect tends to $0$, the change of every bounded trait becomes pure selection.
+
+\begin{Proposition}[mutation is the price of tracking \esTag{S, P, N}]\label[proposition]{prop:track}
+Let $N\ge2$ types have fitnesses $f_i(e_t)>0$ in environment $e_t$, as in \cref{prop:haldane}, and transmission $\kappa=(1-\varepsilon)\,\esId+\tfrac{\varepsilon}{N-1}(J-\esId)$ with $\varepsilon\in(0,1)$ and $J$ the all-ones matrix. Start from the uniform population, and in each generation select, then transmit; let $\bar f_t$ be the mean fitness.
+\begin{enumerate}[label=(\roman*)]
+\item If $f_i(e)$ is the likelihood of $e$ under type $i$, the population in generation $t$ is the posterior law of the current type given $e_0,\dots,e_{t-1}$ under the prior in which the type is uniform at first and changes with probability $\varepsilon$ in each generation, to a uniformly chosen other type; and $\prod_{t<n}\bar f_t$ is the marginal likelihood.
+\item For every sequence of types $k_0,\dots,k_{n-1}$ with $s$ switches,
+\[
+\sum_{t<n}\ln\frac{f_{k_t}(e_t)}{\bar f_t}\ \le\ \ln N+s\ln\frac{N-1}{\varepsilon}+(n-1-s)\ln\frac1{1-\varepsilon}.
+\]
+\item For $0<s<n-1$ the right side is least at $\varepsilon=s/(n-1)$.
+\end{enumerate}
+\end{Proposition}
+\begin{proof}
+(i) Selection followed by transmission is the forward recursion of the hidden Markov model with transition matrix $\kappa$. (ii) Let $a_t$ be the weight of $k_t$ before selection and $b_t=a_tf_{k_t}(e_t)/\bar f_t$ its weight after. Transmission leaves at least $(1-\varepsilon)b_t$ on $k_t$ and at least $\tfrac{\varepsilon}{N-1}b_t$ on any other type, so $a_{t+1}\ge c_tb_t$ with $c_t$ the corresponding factor. Telescoping from $a_0=1/N$ and $b_{n-1}\le1$ gives the bound. (iii) Differentiate $s\ln(1/\varepsilon)+(n-1-s)\ln(1/(1-\varepsilon))$.
+\end{proof}
+This is the fixed-share forecaster of Herbster and Warmuth \cite{HW98}, read as population genetics. With $s=0$ and $\varepsilon\to0$ it returns \cref{prop:haldane}(i). Without mutation no bound of this kind holds once the best type changes, because a type that has been lost cannot return; with mutation each switch costs $\ln((N-1)/\varepsilon)$ nats, each generation without a switch costs $\ln(1/(1-\varepsilon))$, and the best rate of mutation equals the rate at which the environment switches. In the terms of \cref{sec:evoc}, an evolving population evokes a changing environment at a price set by its mutation rate.
+
+\paragraph{Life} Life is the living level of \cref{def:evolution}. Reaction networks are prefix magmas on multisets; the maximal RAF set is $\nu C.\mu M.\,G_F$ (\cref{prop:raf}, \cite{Lou23}). Algebras with genetic realization are the finite commutative total magmas, and selection is normalization of a substochastic one (\cref{rem:caution}). Rosen's $(M,R)$-system is the minimal living organization with a catalytic $3$-cycle (\cref{ex:boolean}). Self-reproduction with heritable variation exists in every magma with injective parameters that represents one constructor kernel (\cref{cor:replicators}), and the reproductive branch of such a family under visible selection obeys \cref{prop:haldane}. AlChemy \cite{FB94,Mathis24}, program soups \cite{AyA24} and populations of prompts \cite{Stenzel24} are empirical instances in three different magmas. A living organization captures the organizational-closure half of autopoiesis \cite{MV80}; the boundary half is absent (\cref{sec:assess}).
+
+\subsubsection{Cognition}
+\emph{Inference.} In the magma of beliefs and data, $b\cdot d=b(d)\,\delta_{b|_d}$; iterated application has mass equal to the evidence, and the cost reading is surprisal, of which variational free energy \cite{Fri10} is the tractable upper bound. \Cref{thm:regret} is the learning theorem. For chronological kernels (environments conditioned on actions) the same identity holds along every action sequence, which gives on-policy merging for agents built on mixtures \cite{Hut05}.
+
+\begin{Proposition}[meaning is behaviour \esTag{P}]\label[proposition]{prop:meaning}
+Let $\pi$ be a measure that terminates (after every prefix of positive probability the end marker $\bot$ occurs almost surely), and let $\sigma(u):=u\cdot\varepsilon$ be the law of the completion of $u$, its \emph{predictive state}. In the prefix magma of $\pi$, for texts $u,u'$ of positive probability: (i) $u$ and $u'$ are the same operator ($u\cdot y=u'\cdot y$ for all $y$) if and only if $\sigma(u)=\sigma(u')$; (ii) $\sigma(u)=\sigma(u')$ implies $\sigma(u\,y)=\sigma(u'y)$ whenever $y$ has positive probability after $u$.
+\end{Proposition}
+\begin{proof}
+By termination $\pi(y\mid u)=\sum_{z'}\sigma(u)(yz')$, so $(u\cdot y)(z)=\pi(yz\bot\mid u)/\pi(y\mid u)=\sigma(u)(yz)/\sum_{z'}\sigma(u)(yz')$ is a function of $\sigma(u)$; conversely $\sigma(u)$ is the value of the operator at $y=\varepsilon$. (ii) $\sigma(u\,y)=u\cdot y$.
+\end{proof}
+The quotient of $X$ by equality of predictive states is therefore both the image of the naming map $X\to\esRep(\esX)$ and the state set of the causal-state automaton of computational mechanics \cite{SC01}: the operator semantics of the magma coincides with the distributional semantics of \cite{BTV21}, and $\sigma$ is the passage from syntax to semantics. The residual stream of a trained transformer gives linear coordinates on the image of $\sigma$ \cite{Shai24,Ehr26}.
+
+\emph{Self-models and novelty.} An agent is an element; its model of itself is constrained by \cref{cor:coin} and its model of the world by \cref{thm:open}. \emph{Evolution as cognition.} A replicator family under selection is a Bayes mixture over payloads; the population evokes its environment at the logarithmic price of \cref{prop:haldane}, and a changing one at the price of \cref{prop:track}.
+
+
+\section{Tests}\label{sec:tests}
+The following are hypotheses about trained models with a finite context. None follows from the theorems above, which concern ideal objects. Each is stated together with the control that separates it from what holds for every model.
+\begin{enumerate}[label=\textbf{T\arabic*.}, leftmargin=2.6em]
+\item \textbf{Finite-horizon regret} \esTag{E}. For a synthetic task with known kernel $t$ and a horizon $n$ inside the context window, let $R_n$ be the cumulative in-context log-loss regret against $\mu_{t,\rho}$. \Cref{thm:regret} gives $R_n\le d_n$, the distance of \cref{def:evoc} restricted to strings of length at most $n$; this holds for every model, and $d_n$ may grow with $n$. Hypothesis: for tasks that the model performs when instructed, $d_n$ stays bounded over the window, by a constant that increases with the surprisal of a description of $t$ under the model. Linear growth of $R_n$ for such a task refutes approximate evocation at that horizon. Nothing is claimed beyond the window.
+\item \textbf{Model chemostat} \esTag{E}. Texts as individuals, a model as $\gamma$ with every output completed, so that the kernel is total, and food fraction $\lambda<\tfrac12$. Two controls hold for every total kernel and indicate nothing: the share of individuals whose genealogy ends in food is $\lambda/(1-\lambda)$ (\cref{thm:vital}), and if offspring were independent of their parents the vitality would be $(1-\lambda)\esTV(\psi,\phi)$, with $\psi$ the pooled offspring law (\cref{prop:null}). Two separate hypotheses: (a) parent dependence: the offspring of parents with finite genealogies differ in law from offspring in general, $\psi_0\ne\psi$, so that the vitality departs from its null value; (b) replicator enrichment: an offspring equals its operator parent more often than the pooled law predicts, that is, more often than $\sum_a\mu(a)\psi(a)$. Under sampling with full support every text has a finite derivation from the food, so the lower bound of \cref{prop:null}(iii) is informative only under truncated sampling.
+\item \textbf{Replicators by construction} \esTag{E}. Build $e=d\,\esQ(d)$ for a model in the role of $\gamma$, and measure the one-step defect $c$ of the map $D\mapsto e_D$ from the ideal replicator family, with $e_D\cdot y=(e_{\,\cdot})_*m(D)$, to the model, as a simulation cost. By \cref{prop:tree} a lineage with $k$ reproduction events then has at least the fraction $e^{-ck}$ of its ideal probability. Hypothesis (hereditary fidelity): the defect measured on the texts of generation $k$ stays bounded as $k$ grows inside the window. \Cref{thm:diag} bounds the non-stationarity of the self-application by the total-variation error of the diagonal identity.
+\item \textbf{Coordinates} \esTag{E}. Residual streams should carry linear coordinates on the predictive states of magma-level processes (who acts on whom), extending \cite{Shai24,Ehr26}.
+\end{enumerate}
+
+\section{Discussion}\label{sec:assess}
+
+\paragraph{Contribution against antecedents} The paper connects four notions on one object: organization (fixed points of production), genealogy (derivation trees and their weights), simulation (a defect norm on maps) and evocation (a distance on models). \Cref{tab:ante} lists, for each result, the nearest existing result and what is added; where nothing is added the entry says so. The claim is the combination. No prior use of magmas internal to a Markov category for this purpose was found in a literature search in November 2026. Earlier category-theoretic frameworks for living and cognitive systems include \cite{Ros91,EV07}. Language models enter as motivation (\cref{sec:llm}) and as the subject of the hypotheses of \cref{sec:tests}; no theorem depends on them.
+
+\begin{table}[H]
+\caption{Results and their nearest antecedents.}\label{tab:ante}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.19\fulllength} >{\raggedright\arraybackslash}p{0.35\fulllength} >{\raggedright\arraybackslash}p{0.40\fulllength}@{}}
+\toprule
+Result & Nearest antecedent & What is added here \\
+\midrule
+Organization lattices (\cref{thm:lattice,thm:genlattice,prop:realize}) & Knaster--Tarski \cite{Tar55}; organizations as closed and self-maintaining sets \cite{FB94,DS07}; RAF sets as fixed points of a generative dynamics, with their maximal element and lattice \cite{Lou23}, and of an interior operator on reactions \cite{Ste23}; finite lattices as closure systems (folklore) & One monotone $G$ for deduction, catalysis and stochastic magmas; $\esFix(\Phi)\subseteq\esFix(\Pi)$ with a common least element; every finite lattice occurs as a lattice of grounded organizations. Nothing new for catalytic reaction systems themselves (\cref{prop:raf}). \\
+Catalytic cycle (\cref{prop:cycle}) & Hypercycles \cite{ES77}; RAF sets \cite{HS04} & The finite case from the fixed-point type; on countable carriers, the alternative with an infinite chain. \\
+Stationary populations (\cref{thm:vital,thm:mixed,prop:null,prop:stable}) & The least fixed point as an extinction or termination probability \cite{AN72,EY09}; quadratic stochastic operators \cite{Lyu92} & The residual (food-free) equation for the fixed points above the least one; the vital mass as a function of the arity law alone; the null value of vitality; a stability bound above the threshold, by a standard contraction argument. \\
+Defect norm (\cref{prop:cat,prop:normed,prop:tree}) & Normed categories and Lawvere metrics \cite{Law73,Gra07}; divergences on Markov categories \cite{Per24} & A subadditive defect for lax homomorphisms of structures in a base; the finite-tree bound. \\
+Genealogy series (\cref{prop:genealogy,cor:readings}) & Provenance semirings \cite{GKT07}; free $\omega$-continuous algebras \cite{EK19} & An application: one series for all readings, and tempering as a path of semirings. No new theorem. \\
+Cost fixed points (\cref{prop:nolunch}) & Least-cost derivations in superior grammars \cite{Knu77}; uniqueness for shortest-path equations with positive costs (folklore) & Uniform positivity gives uniqueness; in finite structures a second fixed point needs a cost-free cycle; a countable counterexample. \\
+Diagonal (\cref{thm:diag,thm:gendiag,cor:instances,prop:qnames}) & Lawvere \cite{Law69}; Yanofsky \cite{Yan03}; substructural forms \cite{Rob23}; reflective oracles \cite{FTC15}; no cloning of mixed states \cite{BCFJS96}; probabilistic cloning \cite{DG98} & An invariant state in place of a fixed point; the mortality and fair-coin corollaries. Only the name is copied, and it need only be clonable: at unit weight names are classical data, and non-orthogonal quantum names exist at weight at most $1/(1+f)$. \\
+Recursion and replicators (\cref{thm:rec,cor:replicators}) & Kleene \cite{Kle38}; von Neumann \cite{vN66} & Validity under stochastic semantics; heredity under injective parameters; executed instances. \\
+Universal magma (\cref{thm:universal,prop:genuniv}) & Universal probabilistic machines \cite{LMSS56,ZL70}; Turing categories \cite{CH08}; the monoidal computer \cite{Pav12} & The embedding theorem for lower semicomputable magmas, and for finite signatures. \\
+Evocation (\cref{lem:evocmetric,prop:complete,thm:regret,thm:open}) & The Solomonoff--Hutter bound \cite{Sol78,Hut05}; merging of opinions \cite{BD62}; Rényi divergence of order $\infty$ \cite{vEH14}; the diagonal against universal prediction \cite{Leg06}; magnitude of categories of texts \cite{BV25} & A restatement in a Lawvere metric, which is complete; the magnitude of a finite family as a count of what each model adds. The regret bound itself is not new. \\
+Prompting (\cref{prop:prompt,cor:compile,prop:Mint}) & Levin's domination and coding theorems \cite{ZL70,Hut05}; the computability of Solomonoff induction \cite{LH15} & One constant for all quoted descriptions; a compiler of every lower semicomputable magma into $\esMM$; the interaction of $\esMM$ up to a constant, its uniform mortality and its non-computability. \\
+Selective load (\cref{prop:haldane}) & Haldane \cite{Hal57}; Kimura \cite{Kim61}; replicator dynamics as Bayesian updating \cite{Shalizi09,Harper09,McGee22} & The three scales stated separately, with the inequality between the arithmetic and the logarithmic load. \\
+Evolutionary processes (\cref{prop:levels,prop:threshold,prop:price,prop:track}) & Lewontin's conditions \cite{Lew70}; Darwinian populations \cite{GS09}; Price's identity \cite{Pri70}; the error threshold \cite{Eig71}; fixed share \cite{HW98} & Three levels, with autonomy supplied by a universal medium and life defined by organization; the error threshold and the transmission term stated against the heredity defect in nats; the replicator--mutator dynamics as fixed share. No new theorem about the single-peak model or fixed share themselves. \\
+Assemblies (\cref{prop:asm,prop:verifier}) & Realizability \cite{Hyl82,vO08}; evidenced frames and probabilistic tape semantics \cite{CMT21,CGKM25,CS26} & The collapse at reliability $1$; amplification with a uniform verifier, and a counterexample without one; no universal quantifier for set-valued predicates. The graded hyperdoctrine is open. \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\paragraph{Weaknesses}
+\begin{enumerate}
+\item \emph{Breadth is cheap.} Any binary stochastic law is a magma, the structures of \cref{sec:general} are broader still, and universality of $\esU$ is Turing universality. Content lies in the invariants (fixed-point type, vitality, evocation and simulation distances) and in the two properties.
+\item \emph{No space, membranes or time scales.} Individuation is thin; a boundary should be a conditional independence in the stationary process.
+\item \emph{No conservation laws.} The reading is informational; thermodynamics is represented only by mass defect.
+\item \emph{Vital mass is not a signature of life, and neither is vitality by itself.} The vital mass is fixed by the dilution regime, and vitality is positive in the parent-independent null model whenever offspring differ from food in composition (\cref{prop:null}). Vitality has to be read against its null value, and it still does not separate organisms from tar.
+\item \emph{Evocation is on-sequence.} \Cref{thm:regret} controls typical texts only; \cref{prop:prompt} is the only uniform statement and holds for the ideal object.
+\item \emph{Derivability is not truth.} \Cref{prop:theories} houses formal derivation; semantics enters only through \cref{prop:asm}, whose graded part is open.
+\item \emph{Language models are finite.} Finite context and approximate Bayes behaviour make every statement about them an empirical thesis.
+\item \emph{Populations are infinite.} The evolutionary dynamics of \cref{sec:evolution} are deterministic: there is no drift, and the error threshold is the single-peak one without back-mutation.
+\item \emph{The general theory is uneven.} Organizations are treated over every complete lattice, readings over every continuous semiring and the diagonal in every base, but evocative structures and universal objects only in $\esSubStoch$. Operations have a single output, so stoichiometry is out of reach, and the quantum case covers clonable names, which are classical at unit weight (\cref{prop:qnames}).
+\end{enumerate}
+
+\paragraph{Open problems} (1) A hyperdoctrine of graded predicates over an evocative structure, in place of the tripos that sets of realizers do not provide (\cref{sec:house}), and its relation to the tape semantics of \cite{CS26}. (2) A classification of the stationary populations above a given grounded organization; the lattices of organizations themselves are arbitrary (\cref{prop:realize}). (3) Representation theory: finite-dimensional linear representations of $(\esD(X),\star)$ and their relation to residual streams. (4) The magnitude of infinite families of models in the evocation metric, which is complete (\cref{prop:complete}). (5) A level-shift functor from a magma to the magma of its soups, giving nested organization and multilevel selection. (6) Universal evaluations with mortal quantum names: parameters and a recursion theorem on a noncommutative carrier (\cref{prop:qnames}). (7) Turing objects and evocative structures in an arbitrary base. (8) Whether the interaction of $\esMM$ is lower semicomputable; it is not computable (\cref{prop:Mint,prop:genuniv}). (9) Operations with several outputs, as in PROPs and Petri nets, with conservation laws. (10) The error threshold in nats for general fitness landscapes, with back-mutation and finite populations, and evolutionary processes over bases other than $\esSubStoch$.
+
+\section{Conclusions}\label{sec:concl}
+Stochastic magmas give life, cognition and mathematics one type of object and one unit of account. Organizations are fixed points of production, and the grounded ones form lattices of every finite shape. A reflexive magma contains its own diagonal, which forces mortality on universal media and yields replicators. Evocation prices a name in nats, and one identity governs both the regret of a predictor and the selective load of a population. Evolutionary processes are reproduction kernels with fitness as mass and heredity as a defect in nats; life is their narrowest level, and inherited information survives selection exactly when the selective advantage exceeds the copying defect in the single-peak model. The universal mixture is the ideal instance, and its interaction is priced by a difference of two description lengths. The paper does not show that trained language models are evocative structures in more than an approximate sense within a finite context; that claim is the content of the hypotheses of \cref{sec:tests}. The open problems of \cref{sec:assess} mark where the framework is incomplete: graded predicates, the populations above a given organization, the magnitude of infinite families of models, and the lower semicomputability of the universal interaction.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\vspace{6pt}
+
+\authorcontributions{A.S.-J. is the sole author of this article and has read and agreed to the submitted version of the manuscript.}
+
+\funding{This research received no external funding.}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{No experimental data were used. The verification script \esCode{evocative\_checks.py}, its complete output, the figure code \esCode{make\_figure.py} and the Lean~4 project are openly available in Zenodo at \url{https://doi.org/10.5281/zenodo.24663883}.}
+
+\acknowledgments{A critical review of an earlier draft supplied the counterexamples in \cref{prop:cycle}(iii), \cref{prop:nolunch}(iii) and \cref{prop:verifier}(ii), the food-law case of \cref{prop:null}(ii) and the example after \cref{cor:replicators}, and suggested the bounds of \cref{prop:stable,prop:tree}. During the preparation of this manuscript, the author used the Anthropic Claude Fable 5.2 LLM for the purposes described in \cref{sec:genai}. The author has reviewed the manuscript and takes full responsibility for the content of this publication.}
+
+\conflictsofinterest{The author declares no conflicts of interest.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendixstart
+\appendix
+\section[\appendixname~\thesection]{Formalization in Lean}\label{app:lean}
+The statements of the paper that are order-theoretic or equational are formalized in Lean~4, in a project that accompanies the paper (Lean 4.24.0, Mathlib at the tag \esCode{v4.24.0}; \esCode{lake build} checks it). It has seven modules and 84 theorems. None uses \esCode{sorry} or an axiom other than the three of classical logic in Mathlib (\esCode{propext}, \esCode{Quot.sound}, \esCode{Classical.choice}), and \esCode{Audit.lean} prints the axioms of each. The module \esCode{Core} imports nothing and is checked without Mathlib. \Cref{tab:lean} states what is covered. A formal proof certifies the statement that was formalized. For the rows marked \emph{step} this is the inequality or the substitution on which the proof in the text ends, with the analytic facts as hypotheses. Nothing that involves measures, logarithms, computability or quantum operations is formalized. In particular the population theorems (\cref{thm:vital,thm:mixed}), the results of \cref{sec:evoc}, the universal objects (\cref{thm:universal,prop:genuniv}) and the instances of \cref{cor:instances} rest on the proofs in the text and on the checks of \cref{app:checks}.
+
+\begin{table}[H]
+\caption{Statements formalized in Lean~4.}\label{tab:lean}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{adjustwidth}{-\extralength}{0cm}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\fulllength} >{\raggedright\arraybackslash}p{0.40\fulllength} >{\raggedright\arraybackslash}p{0.30\fulllength}@{}}
+\toprule
+Statement & Module and theorems & Coverage \\
+\midrule
+\Cref{lem:transport} & \esCode{Core}: \esCode{closed\_pullback}, \esCode{selfMaintaining\_pushforward} & For maps that preserve the product relation \\\addlinespace[3pt]
+\Cref{thm:lattice,thm:genlattice} & \esCode{Lattice}: \esCode{pi\_eq\_of\_phi\_eq}, \esCode{lfp\_phi\_eq\_lfp\_pi}, \esCode{gfp\_phi\_le\_gfp\_pi}; \esCode{Cycle}: \esCode{abiotic\_eq\_derivable} & Full, over every complete lattice; completeness of the fixed-point lattices is Mathlib's Knaster--Tarski theorem \\\addlinespace[3pt]
+Closed form of $\Phi$ in a unital quantale (\cref{sec:genorg}) & \esCode{Quantale}: \esCode{phi\_ofQuantale\_eq\_iSup} & Full \\\addlinespace[3pt]
+\Cref{prop:cycle} & \esCode{Cycle}: \esCode{phi\_eq\_derivable}, \esCode{Deriv.exists\_biotic\_operator}, \esCode{cycle\_or\_ray}, \esCode{exists\_catalytic\_cycle}; \esCode{Core}: \esCode{Ray.carrier\_grounded}, \esCode{Ray.no\_cycle} & Full; in (ii) finiteness of the biotic set suffices \\\addlinespace[3pt]
+\Cref{ex:boolean} & \esCode{Core}: \esCode{Finite.replicase\_grounded}, \esCode{Finite.rosen\_grounded} & By evaluation in the kernel \\\addlinespace[3pt]
+\Cref{thm:diag,thm:rec,cor:replicators} & \esCode{Core}: \esCode{stochastic\_diagonal}, \esCode{recursion}, \esCode{replicator\_family}, \esCode{heredity\_needs\_injectivity} & The exact case $\varepsilon=0$; the algebraic steps of the corollary \\\addlinespace[3pt]
+\Cref{thm:gendiag,thm:genrec}, \cref{prop:qnames}(i) & \esCode{Diagonal}: \esCode{diagonal}, \esCode{recursion}, \esCode{diagonal\_copy}, \esCode{recursion\_copy} & Full, in every monoidal category; symmetry is not used \\\addlinespace[3pt]
+\Cref{prop:threshold}, \cref{prop:price} and \cref{prop:track}(ii) & \esCode{Evolution}: \esCode{xstar\_fixed}, \esCode{xstar\_mem}, \esCode{master\_sub\_self}, \esCode{master\_den\_pos}, \esCode{price}, \esCode{track} & Step; the bound of \cref{prop:track}(ii) before logarithms are taken \\\addlinespace[3pt]
+\Cref{lem:evocmetric}(i), \cref{prop:Mint}(ii), \cref{prop:qnames}(ii) and (iii), \cref{cor:coin}, \cref{prop:verifier}(ii) & \esCode{Arithmetic}: \esCode{dominance\_trans}, \esCode{viability\_bound}, \esCode{cloning\_bound}, \esCode{pure\_cloning\_iff}, \esCode{fair\_coin}, \esCode{blind\_tracker\_bound} & Step \\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\section[\appendixname~\thesection]{Numerical Verification and Reproducibility}\label{app:checks}
+The listing is the output of \esCode{evocative\_checks.py}, which accompanies the paper together with \esCode{make\_figure.py}, the code of \cref{fig:one}. The script needs Python and \esCode{numpy} only; the run listed used Python 3.13.18 and \esCode{numpy} 2.5.3, and the figure also needs \esCode{matplotlib} (3.11.2 here). It uses the fixed seed $20261126$, prints its versions, and exits with a non-zero status if a check fails.
+
+\emph{Kinds of check.} Each line carries a label. \esCode{exact}: exhaustive or symbolic, on Boolean, integer, string or rational data, with no tolerance (all subsets of a carrier, all strings up to a length, rational arithmetic). \esCode{float}: a floating-point identity or inequality on seeded random instances, accepted within an absolute tolerance that is written at the check in the source: between $10^{-15}$ and $10^{-6}$, and $10^{-4}$ for iterations at a critical value, where convergence is slow. \esCode{mc}: a seeded stochastic simulation, with its acceptance band in the detail line. A check supports a statement only on the finite instances it covers. Statements about countable carriers, such as \cref{prop:cycle}(iii) and \cref{prop:nolunch}(iii), rest on their proofs; for these the script verifies the defining equations on a finite window and records that every finite truncation behaves differently.
+
+\emph{Data-generating rules.} A random magma has entries uniform on $[0,1]$, masked independently with the stated density and normalized on each pair of arguments; a non-total magma is then multiplied by a uniform mass on each pair. Random structures, kernels, states and quantum operations are normalized uniform or Gaussian arrays. Random rule systems draw inputs and outputs uniformly and costs from an exponential law; where zero costs are allowed, two rules in five have cost zero. The generators are the functions \esCode{random\_magma}, \esCode{rand\_struct}, \esCode{rand\_stoch}, \esCode{rand\_kraus} and \esCode{rand\_state} of the script.
+
+\emph{History.} The first run of the checks for \cref{sec:magmas,sec:org,sec:refl,sec:evoc} failed six of 42, for three reasons, each of which changed the text or the script: floating-point underflow in the tropical check (now computed in log space); iteration of $\Psi$ without renormalization (\cref{rem:caution}); and a missing term $\ln\pi(\varepsilon)$ in the regret identity for semimeasures (now in \cref{thm:regret}). Four checks were added afterwards, and 31 with \cref{sec:general}, which passed on their first run. Twenty-one checks were added in revision. They cover the counterexamples of \cref{prop:cycle,prop:nolunch,cor:replicators,prop:verifier}, the null model of \cref{prop:null}, the bounds of \cref{prop:stable,prop:tree}, the constructions of \cref{prop:prompt,cor:compile}, and the distinctions drawn in \cref{prop:cat,prop:haldane}, between global and tokenwise temperature, and between atomic and continuous mixtures. One of them failed on its first run because its generator produced no instance that met the precondition, a stationary population with biotic mass; the generator was changed, and the inequality itself was never violated. Six checks accompany the results added after the revision (\cref{prop:realize,prop:complete,prop:Mint,prop:qnames}). One of them failed on its first run because its acceptance threshold ignored a factor that the proof makes explicit; it now tests the bound of the proof. Six checks accompany the evolutionary processes of \cref{sec:evolution} (\cref{prop:levels,prop:threshold,prop:price,prop:track}) and passed on their first run. The statements about the universal mixture in \cref{prop:Mint} are not computable, and only the identities and inequalities of their proof are checked. Sharpness tests pass when a statement fails once a hypothesis is removed.
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\scriptsize
+\begin{verbatim}
+evocative_checks.py | Python 3.13.18, numpy 2.5.3 | seed 20261126
+kinds: [exact] exhaustive or symbolic, no tolerance; [float] floating point on seeded random instances,
+       tolerance stated in the source; [mc] seeded Monte Carlo, acceptance band in the detail line
+
+[3 category]
+  PASS  [float] costs add under composition: c(g f) <= c(f) + c(g)
+        300 random triples, max excess -1.29e-01
+  PASS  [float] tensor of simulations: c(f x f') <= c(f) + c(f')
+        100 random pairs, max excess 5.55e-16
+  PASS  [float] one-point total magma is terminal; disjoint union is a coproduct (cost = max)
+        100 random instances
+  PASS  [exact] closed sets pull back along deterministic simulations
+        60 magma pairs, all subsets
+  PASS  [exact] self-maintaining sets push forward along deterministic simulations
+        60 magma pairs, all subsets
+  PASS  [float] the defect |f| is attained: exp(-|f|) f alpha <= beta (f x f) holds, and fails for any
+        smaller cost
+        100 random pairs of non-total magmas and total kernels
+  PASS  [float] zero kernels have defect 0 (the unrestricted infimum vanishes); the embedding distance is 0
+        between isomorphic magmas and positive for generic pairs
+        60 random pairs; embedding distance positive in 60, zero on 60 isomorphic copies
+
+[3 three readings]
+  PASS  [float] zero-temperature limit of derivation weights is the tropical (min-cost) reading
+        20 magmas, beta=160, max |soft-min - min cost| = 0.000 nats
+  PASS  [exact] supp is a homomorphism: supp(mu * nu) = supp(mu) . supp(nu)
+  PASS  [float] tokenwise temperature differs from global tempering except through constant lookahead
+        factors
+        80 random measures on 3-letter strings, beta = 2: min TV 1.0e-02; 20 i.i.d. processes: max TV
+        3.1e-16
+
+[4 organizations (Boolean)]
+  PASS  [exact] Fix(Pi_F) is a complete lattice (Knaster-Tarski)
+        40 sparse magmas on 7 elements, all 128 subsets
+  PASS  [exact] Fix(Phi_F) is a complete lattice
+        same magmas; |Fix| pairs range (1, 1)..(4, 3)
+  PASS  [exact] grounded organizations are organizations: Fix(Phi_F) in Fix(Pi_F)
+  PASS  [exact] least elements coincide (diagonal rule mu.mu = mu)
+  PASS  [exact] nu C. mu M. G is the greatest grounded organization and lies below nu S. Pi_F
+  PASS  [exact] finite living organizations contain a catalytic cycle of biotic elements
+        14 living grounded organizations examined
+  PASS  [exact] replicase example: mu.mu = {f}, nu.mu = {f,a}
+  PASS  [exact] Rosen (M,R) example: mu.mu = {a}, nu.mu = {a,b,f,Phi}, no intermediate grounded organization
+        Fix(Phi_F) = ['0b1', '0b1111']
+  PASS  [exact] infinite ray a_{n+1} . f = a_n: grounded, no cycle on a window of 200; every truncation has
+        {f} as its only grounded organization
+        truncations with up to 11 elements, all subsets
+  PASS  [exact] every finite lattice is a lattice of grounded organizations: the construction realizes a
+        chain, M3, N5, the cube, a 7-element lattice and 40 random closure systems
+        fixed points of Phi enumerated exactly and compared with the closed sets and their order; largest
+        carrier 24
+
+[4 organizations (probability)]
+  PASS  [float] least stationary population has mass min(1, lam/(1-lam))
+        30 total magmas x 5 food fractions, max error 4.3e-15
+  PASS  [float] supp(mu_0) = lfp(Pi_F)
+  PASS  [float] every stationary population dominates mu_0
+        600/600 random starts converged
+  PASS  [float] support of a stationary population is an organization
+  PASS  [float] vital mass = (1-2 lam)/(1-lam) for lam < 1/2
+        max error 3.8e-15
+  PASS  [float] for lam >= 1/2 the stationary probability population is unique and equals mu_0
+  PASS  [float] vital part solves the food-free equation nu = (1-lam)(mu_0*nu + nu*mu_0 + nu*nu)
+  PASS  [float] linearisation of the food-free equation at nu = 0 has spectral radius 2 lam
+  PASS  [float] k-ary criticality: least root < 1 iff lam < 1 - 1/k
+        k = 2..5
+  PASS  [float] toy chemostat: dead and alive states, vitality 0 and 1, washout for lam >= 1/2
+        lam=0.1: alive=(0.1111,0.8889); lam=0.3: alive=(0.4286,0.5714); lam=0.45: alive=(0.8182,0.1818)
+  PASS  [float] null model (offspring independent of parents, with law psi): mu = lam phi + (1 - lam) psi,
+        mu_0 = lam phi + lam q psi, vital mass 1 - q, vitality (1 - lam) TV(psi, phi); vitality 0 when psi =
+        phi
+        40 random pairs of laws x 3 food fractions, max deviation 9.9e-15; psi = phi in 10, max vitality
+        4.6e-16
+  PASS  [float] every stationary population: mu = lam phi + (1 - lam) psi and mu_0 = lam phi + lam q psi_0;
+        the vitality departs from its null value only through psi_0 != psi
+        60 random total magmas, max deviation 8.1e-15; TV(psi, psi_0) > 1e-3 in 60
+  PASS  [float] vitality >= (mass outside S_0) / (1 - q)
+        40 stationary populations with biotic mass, from 59 magmas with two replicators outside S_0; least
+        slack 2.1e-02
+  PASS  [float] above the threshold: Psi contracts TV by 2(1 - lam), and TV(mu_alpha, mu_beta) <= ((1 - lam)
+        eps + lam TV(phi, phi')) / (2 lam - 1)
+        100 random pairs of total magmas, lam in (0.55, 0.95); largest ratio to the bound 0.861
+
+[5 reflexivity (finite)]
+  PASS  [float] stochastic diagonal: a.a is tau-invariant when a represents x -> tau_*(x.x)
+        200 constructed magmas
+  PASS  [float] generic a.a violates the representation equation at x = a (so the constraint is binding)
+        0/200 accidental solutions
+  PASS  [float] fair coin or silence: tau flips the observable => verdict distribution is (q, q)
+  PASS  [float] append/successor kernel: the only invariant subdistribution is 0 (silence)
+  PASS  [exact] heredity needs injective parameters: with s constant the identity holds and e_0 = e_1; with
+        netstring quotation D -> e_D is injective and decodable
+        143 payloads
+
+[5 reflexivity (prefix magma, executed)]
+  PASS  [exact] s-m-n is concatenation: s(a,x).y = a.<x,y>
+  PASS  [exact] exact self-reproduction: e_D . y = e_D for every operand y
+        e = 'R1:R', e_GATTACA = 'R1:R7:GATTACA'
+  PASS  [float] heritable variation: e_D . y = law of e_D' with D' ~ m(D); the family is closed
+  PASS  [float] recursion theorem instance: e.<D,y> = h(e,<D,y>)
+  PASS  [float] embedding: f(y).f(y') = f_* beta(y,y') exactly; f injective
+        25 random finite magmas
+  PASS  [float] selection = conditioning: the retry element built by the recursion theorem represents the
+        normalised kernel
+        50 kernels with visible failure, max error 3.3e-16
+  PASS  [exact] operational semantics: the diagonal element diverges on itself (a.a = 0)
+        mass at depths 1,5,25,100: [0, 0, 0, 0]
+  PASS  [mc] soup of e_D with selection: mean viability rises, family stays closed
+        mean viability 0.338 -> 0.973; fraction carrying the target payload 0.81; 51567 births, 8433
+        selective deaths
+
+[6 evocation]
+  PASS  [float] triangle inequality for d(pi, mu) = D_inf(mu || pi)_+
+        300 triples, max excess -2.50e+00
+  PASS  [float] a mixture component of weight w is evoked at cost <= ln(1/w)
+        200 random mixtures
+  PASS  [float] converse: evoked at cost d  =>  component of weight e^{-d} (remainder is a semimeasure)
+  PASS  [float] name cost bounds regret: pointwise and in expected cumulative KL (chain rule verified)
+        chain-rule identity error 1.3e-15
+  PASS  [float] diagonal escape: anti-sequence has pi-probability <= 2^-n; pi' = (pi + delta)/2 is ln 2
+        above, pi unboundedly below
+  PASS  [float] prompting mechanism: pi(z|u) >= w t_u(z) for every prompt u; posterior weight stays w
+  PASS  [float] cumulative lag load = ln w_k(n)/w_k(0) <= ln 1/w_k(0) (replicator = Bayes)
+  PASS  [float] two types, constant selection: logarithmic load = -ln p0 = 6.9078 for every s; the
+        arithmetic load lies below it
+        s=0.1: sum -ln(fbar)=6.9078, sum(1-fbar)=6.6063; s=0.01: sum -ln(fbar)=6.9078, sum(1-fbar)=6.8782
+  PASS  [float] retry-until-success realises conditioning; expected trials = exp(surprisal of success)
+  PASS  [float] three scales: arithmetic load <= logarithmic load = ln w_k(n)/w_k(0), relative gap <=
+        s/(2(1-s)); serial retries = e^c
+        90 random selection histories, s = 0.5, 0.1, 0.01; largest gap / bound 0.627
+  PASS  [exact] prompting: the auxiliary semimeasure (M on the prompt tree, the kernel after a prompt, 0
+        elsewhere) is a semimeasure with nu(u z end) = M(u) t_d(z | v)
+        all 9841 strings of length <= 8 over three symbols, 49 complete prompts
+  PASS  [exact] compiler into M: f(y) f(y') parses as the prompt (d; y, d, y') and the output q(d) q(z) is
+        f(z)
+        300 random strings
+  PASS  [float] an atom of weight w is evoked at cost <= ln(1/w); under Laplace's continuous prior ln(mu/pi)
+        follows (1/2) ln n - (1/2) ln(2 pi theta (1 - theta)) along typical sequences up to n = 1e5, so the
+        distance to an i.i.d. source is unbounded
+        theta=0.5: ln(mu/pi) = 5.53 at n = 1e5; theta=0.2: ln(mu/pi) = 5.75 at n = 1e5; atom of weight 0.05:
+        sup over all counts with n <= 400 is 2.327, value at n = 1e6 is 2.977, ln(1/w) = 2.996
+  PASS  [float] forward Cauchy sequences of semimeasures: the pointwise limit is the metric limit, d(pi_n,
+        pi_inf) -> 0 and d(pi_inf, mu) = lim d(pi_n, mu); the limit is one-sided; truncations increase to pi
+        at infinite distance
+        10 sequences pi_n = (1 - 2^-n) pi + 2^-n rho on binary strings of length <= 6; |d(pi_n, mu) -
+        d(pi_inf, mu)| <= 2^-n max(rho / pi) at n = 20 and 40, largest value at n = 40: 2.2e-08
+  PASS  [float] magnitude of a finite family: exp(-d(pi, mu)) is the largest mixture share of mu in pi; n
+        mutually singular models and a mixture of them have magnitude n and the mixture has weight 0, or v
+        if a share v of it is new
+        200 random pairs; n = 4: weighting [1.0, 1.0, 1.0, 1.0, 0.0], magnitude 4.000000; with a new share v
+        = 0.3: magnitude 4.300000
+  PASS  [exact] bookkeeping behind the interaction of the universal mixture, on random rational semimeasures
+        over {0, 1, #}: mass of the prefix-free set {s#}, the continuous image of a discrete semimeasure,
+        monotone non-terminating mass, letter conditionals as quotients of the interaction
+        6 random semimeasures on strings of length <= 5, exact rational arithmetic; statements about M
+        itself are not computable and rest on their proofs
+
+[7 bases]
+  PASS  [float] SubStoch: domination distance obeys the triangle inequality; composition and tensor are non-
+        expansive
+        300 random instances, max excess 7.77e-16
+  PASS  [float] Trop: d(v,u) = sup[v-u]_+ obeys the triangle inequality; min-plus composition and tensor are
+        non-expansive
+        300 random instances, max excess 4.44e-16
+  PASS  [exact] Rel -> Trop (relations as 0/inf costs) is a strict monoidal isometric embedding
+        300 random instances
+  PASS  [exact] supp : SubStoch -> Rel is a strict monoidal functor and does not increase distances
+        300 random instances
+  PASS  [float] quantum base: d = max-relative entropy; triangle inequality, composition and tensor non-
+        expansive
+        120 random qubit instances (states and CP maps), max excess 5.80e-15
+
+[7 signatures and norms]
+  PASS  [float] defect norm is subadditive: |g f| <= |g| + |f| for a signature with arities 1, 2, 3
+        150 random triples of structures, max excess -4.23e-01
+  PASS  [float] tensor of structures: |f (x) f'| <= |f| + |f'|
+        100 random pairs, max excess 6.66e-16
+  PASS  [float] base change along supp: |f| < inf in SubStoch iff supp f is a lax homomorphism in Rel
+        200 random pairs
+  PASS  [float] finite-tree bound: d(beta_t f^(x)n, f alpha_t) <= m(t) |f| for binary terms with m(t)
+        internal nodes
+        150 random terms with 1 to 3 internal nodes, deterministic and stochastic f; largest ratio to the
+        bound 1.000
+
+[7 readings and genealogies]
+  PASS  [float] genealogy series: evaluating the free iterate equals iterating in the reading (Bool, N,
+        mass, Trop, Viterbi, Goedel, R_3)
+        12 random cyclic rule systems, height <= 5, up to 838 monomials and 228418 trees per element
+  PASS  [float] sharpness: without distributivity (max, truncated sum) the genealogy identity fails
+        fails in 25 of 30 random rule systems
+  PASS  [float] least fixed points commute with supp (mass -> Bool), -ln (Viterbi -> Trop) and tempering
+        (R_beta -> mass)
+        60 random acyclic rule systems
+  PASS  [float] dequantisation: Viterbi <= R_beta reading <= N^(1/beta) Viterbi, decreasing in beta
+        same systems, beta = 1..64, N = number of derivation trees
+  PASS  [float] lax Viterbi functor: cost(v u) <= cost(v) o cost(u) <= cost(v u) + ln|Y|
+        300 random pairs, max excesses 8.9e-16, -3.1e-03
+
+[7 organizations over a quantale; RAF sets]
+  PASS  [float] Lawvere quantale: the least fixed point of Pi_F is the minimal derivation cost (Knuth's
+        algorithm)
+        200 random cyclic rule systems, zero-cost rules allowed
+  PASS  [float] uniformly positive costs: greatest = least fixed point, so Pi_F has a unique fixed point
+        60 random cyclic rule systems with costs >= 0.1
+  PASS  [float] sharpness: with zero-cost rules allowed the fixed point is not unique in general
+        greatest != least fixed point in 82 of 200 random rule systems
+  PASS  [exact] replicase in the cost reading: a zero-cost cycle carries further fixed points, a cost of 0.1
+        removes them
+  PASS  [exact] replicase of strength 0.9 in the frame ([0,1], max, min): every level t <= 0.9 is a fixed
+        point
+  PASS  [exact] maximal RAF (Hordijk-Steel reduction, and brute force) = reactions enabled on nu C. mu M.
+        G_F
+        300 random catalytic reaction systems (8 species, 9 reactions), 137 with a RAF
+  PASS  [exact] grounded organizations correspond bijectively to saturated reaction sets; nonempty ones are
+        RAF
+        all 256 species sets and 512 reaction sets per system; up to 4 grounded organizations
+  PASS  [exact] countable chain with costs 2^-n: S(a_n) = 2^(1-n) and d_F = inf are both fixed (exact,
+        window of 60); truncations have one fixed point
+  PASS  [exact] zero-cost replicase: S(a) = t is a fixed point at six values of t from 0 to inf
+  PASS  [float] finite systems: a second fixed point forces a cycle of cost-free interactions
+        103 of 300 random rule systems had more than one fixed point
+
+[7 populations with mixed arities]
+  PASS  [float] least fixed point has mass q, the least root of m = g(m) (Galton-Watson extinction
+        probability)
+        50 random structures with arities 1, 2, 3; max error 5.6e-15
+  PASS  [float] mean arity < 1: the stationary probability is unique and equals mu_0
+        25 subcritical structures; 150/150 normalised iterations converged overall
+  PASS  [float] mean arity > 1: every stationary probability is mu_0 + nu with nu >= 0 of mass 1 - q
+        25 supercritical structures
+  PASS  [float] vital part solves the food-free equation nu = Psi(mu_0 + nu) - Psi(mu_0)
+  PASS  [float] linearisation at nu = 0: all column sums and the spectral radius equal g'(q)
+  PASS  [mc] mu_0 is the law of the value of a finite genealogy; the vital mass is the survival probability
+        mean arity 0.85: q = 1.0000, finite genealogies 0.9999; mean arity 1.60: q = 0.3620, finite
+        genealogies 0.3637 (20000 sampled genealogies each)
+  PASS  [exact] the abiotic closure uses the active signature: an operation of weight 0 adds no support
+  PASS  [float] mean arity kbar < 1: Psi contracts TV by kbar and TV(mu, mu') <= (lam TV(phi, phi') + sum
+        p_w eps_w) / (1 - kbar)
+        100 random pairs of structures with arities 1, 2, 3; largest ratio to the bound 0.934
+
+[7 diagonal in a base]
+  PASS  [exact] Rel: the diagonal hypothesis holds exactly when omega = E(a, iota a) is a tau-invariant
+        subset
+        200 random instances x 8 candidate values, 486 invariant
+  PASS  [float] copyability is needed: a mixed name satisfies the hypothesis while omega is not invariant
+        100 constructed instances; hypothesis residual 3.9e-16, min |tau omega - omega| = 1.3e-04
+  PASS  [float] quantum outputs, classical names: omega is a fixed point of the operation tau (p rho* for a
+        mixing channel, 0 for a lossy one, the commutant for a unitary)
+        60 random qubit channels
+  PASS  [float] cloning two names of weight p and root fidelity f needs p <= 1/(1 + f): root fidelity is
+        multiplicative and monotone under channels, and the one-Kraus cloner of two pure states is trace-
+        nonincreasing exactly up to p = 1/(1 + f)
+        100 random pairs of states and channels: multiplicativity to 2.8e-13, largest decrease of fidelity
+        0.0e+00; 100 random pairs of pure qubit states for the threshold
+  PASS  [float] mortal quantum names: two non-orthogonal names of weight 1/(1 + f) satisfy the diagonal
+        hypothesis, with unambiguous discrimination as evaluation; omega is tau-invariant and nonzero; the
+        unit-weight state is not cloned
+        20 instances on a qubit: hypothesis on a basis to 1.4e-16, tau(omega) = omega to 8.3e-17, least mass
+        of omega 5.7e-04
+
+[7 evocation over larger alphabets]
+  PASS  [float] regret over a 3-letter alphabet: sum_t E KL(mu_t || pi_t) = KL(mu_n || pi_n) <= D_inf(mu ||
+        pi), pathwise too
+        100 random pairs, chain-rule identity error 4.4e-16
+  PASS  [float] anti-sequence over a 3-letter alphabet: pi(x_1..n) <= 3^-n; pi' = (pi + delta)/2 costs at
+        most ln 2
+        100 random measures
+
+[8 evolutionary processes]
+  PASS  [exact] error threshold: with fitness sigma for the master, 1 for the rest, copying fidelity Q =
+        exp(-h) and no back-mutation, the master frequency map has the positive fixed point (sigma Q -
+        1)/(sigma - 1) and moves towards it exactly when ln sigma > h; otherwise it decreases to 0
+        320 rational pairs (sigma, Q), fixed point and sign of g(x) - x at 40 rational points each
+  PASS  [float] error threshold in a process with six types and arbitrary mutation among the non-master
+        types: the master frequency follows the scalar map and converges to max(0, (sigma Q - 1)/(sigma -
+        1))
+        60 random processes, 3000 generations, largest deviation from the scalar map 8.9e-16; limits within
+        1e-6 where |sigma Q - 1| > 0.05
+  PASS  [float] Price identity: wbar (zbar' - zbar) = Cov(w, z) + E[w (z' - z)] for every transmission
+        kernel, and |E[w (z' - z)]| <= wbar osc(z) sup_x (1 - exp(-h(x)))
+        200 random processes with 2 to 8 types, identity error 8.9e-16, largest ratio to the bound 0.963
+  PASS  [float] replicator-mutator with uniform mutation rate eps is Bayesian prediction under a prior that
+        switches type with probability eps, and the log-fitness of any type sequence with s switches exceeds
+        that of the population by at most ln N + s ln((N - 1)/eps) + (n - 1 - s) ln(1/(1 - eps))
+        40 random fitness histories of 60 generations with 2 to 5 types, 30 type sequences each; agreement
+        with the switching posterior 1.4e-14, least slack in the bound 7.918
+  PASS  [float] the switching cost s ln(1/eps) + (n - 1 - s) ln(1/(1 - eps)) is least at eps = s/(n - 1)
+        4 pairs (n, s), grid of step 5e-6
+  PASS  [exact] the three levels are distinct: the identity process on two types is not autonomous in a one-
+        element magma; a replicator that copies itself but lies in the abiotic closure is autonomous and not
+        living; the replicase is autonomous and living
+        all subsets of the carriers
+
+[8 assemblies]
+  PASS  [exact] shared realizer: every tracker of the identity has reliability <= 1/2, attained by a fair
+        coin
+        all output laws on a grid of step 1/40
+  PASS  [exact] uniform verifier: the first verified output among k independent trials is correct with
+        probability 1 - (1 - theta)^k
+
+110/110 checks passed (34 exact, 74 float, 2 mc).
+\end{verbatim}
+\end{adjustwidth}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{adjustwidth}{-\extralength}{0cm}
+
+\reftitle{References}
+
+% References, variant B of the template: internal bibliography, numbered in order of first citation
+\begin{thebibliography}{999}
+
+\bibitem{Ort19} P. A. Ortega, J. X. Wang, M. Rowland, T. Genewein, Z. Kurth-Nelson, R. Pascanu, et al. Meta-learning of sequential strategies. arXiv:1905.03030, 2019.
+
+\bibitem{GM24} J. Grau-Moya, T. Genewein, M. Hutter, L. Orseau, G. Delétang, E. Catt, A. Ruoss, L. K. Wenliang, C. Mattern, M. Aitchison, J. Veness. Learning universal predictors. ICML 2024, PMLR 235.
+
+\bibitem{BTV21} T.-D. Bradley, J. Terilla, Y. Vlassopoulos. An enriched category theory of language: from syntax to semantics. La Matematica 1 (2022), 551--580. arXiv:2106.07890.
+
+\bibitem{GV24} S. Gaubert, Y. Vlassopoulos. Directed metric structures arising in large language models. arXiv:2405.12264, 2024.
+
+\bibitem{BV25} T.-D. Bradley, J. P. Vigneaux. The magnitude of categories of texts enriched by language models. Theory Appl. Categ. 44 (2025), no. 37, 1256--1281.
+
+\bibitem{Shai24} A. S. Shai, S. E. Marzen, L. Teixeira, A. G. Oldenziel, P. M. Riechers. Transformers represent belief state geometry in their residual stream. NeurIPS 2024. arXiv:2405.15943.
+
+\bibitem{Ehr26} D. A. Ehrlich, M. Baltieri, F. E. Rosas, A. B. Boyd. Beliefs in feedback: factored representations of interacting agents in transformers. arXiv:2611.02047, 2026. (Abstract consulted only.)
+
+\bibitem{Nguyen24} E. Nguyen et al. Sequence modeling and design from molecular to genome scale with Evo. Science 386 (2024), eado9336.
+
+\bibitem{Hubert25} T. Hubert et al. Olympiad-level formal mathematical reasoning with reinforcement learning. Nature, 2025. doi:10.1038/s41586-025-09833-y.
+
+\bibitem{Stenzel24} G. Stenzel, M. Zorn, P. Altmann, M. B. Mansky, M. Kölle, T. Gabor. Self-replicating prompts for large language models: towards artificial culture. ALIFE 2024.
+
+\bibitem{Perez24} J. Perez, G. Kovač, C. Léger, C. Colas, G. Molinaro, M. Derex, P.-Y. Oudeyer, C. Moulin-Frier. When LLMs play the telephone game: cumulative changes and attractors in iterated cultural transmissions. arXiv:2407.04503, 2024; ICLR 2025.
+
+\bibitem{Cohen24} S. Cohen, R. Bitton, B. Nassi. Here comes the AI worm: unleashing zero-click worms that target GenAI-powered applications. arXiv:2403.02817, 2024.
+
+\bibitem{DR23} E. Di Lavore, M. Román. Evidential decision theory via partial Markov categories. LICS 2023. arXiv:2301.12989.
+
+\bibitem{DRS25} E. Di Lavore, M. Román, P. Sobociński. Partial Markov categories. arXiv:2502.03477, 2025.
+
+\bibitem{Fri20} T. Fritz. A synthetic approach to Markov kernels, conditional independence and theorems on sufficient statistics. Adv. Math. 370 (2020), 107239. doi:10.1016/j.aim.2020.107239. arXiv:1908.07021.
+
+\bibitem{CJ19} K. Cho, B. Jacobs. Disintegration and Bayesian inversion via string diagrams. Math. Structures Comput. Sci. 29 (2019), 938--971. doi:10.1017/S0960129518000488.
+
+\bibitem{Eth39} I. M. H. Etherington. Genetic algebras. Proc. Roy. Soc. Edinburgh 59 (1939), 242--258.
+
+\bibitem{Lyu92} Y. I. Lyubich. Mathematical Structures in Population Genetics. Biomathematics 22. Springer, Berlin, 1992.
+
+\bibitem{Sharma23} A. Sharma, D. Czégel, M. Lachmann, C. P. Kempes, S. I. Walker, L. Cronin. Assembly theory explains and quantifies selection and evolution. Nature 622 (2023), 321--328.
+
+\bibitem{FB94} W. Fontana, L. W. Buss. ``The arrival of the fittest'': toward a theory of biological organization. Bull. Math. Biol. 56 (1994), 1--64.
+
+\bibitem{Mathis24} C. Mathis, D. Patel, W. Weimer, S. Forrest. Self-organization in computation and chemistry: return to AlChemy. Chaos 34 (2024), no. 9. doi:10.1063/5.0207358.
+
+\bibitem{AyA24} B. Agüera y Arcas, J. Alakuijala, J. Evans, B. Laurie, A. Mordvintsev, E. Niklasson, E. Randazzo, L. Versari. Computational life: how well-formed, self-replicating programs emerge from simple interaction. arXiv:2406.19108, 2024.
+
+\bibitem{Law73} F. W. Lawvere. Metric spaces, generalized logic, and closed categories. Rend. Sem. Mat. Fis. Milano 43 (1973), 135--166. Reprinted in Repr. Theory Appl. Categ. 1 (2002), 1--37.
+
+\bibitem{Gra07} M. Grandis. Categories, norms and weights. J. Homotopy Relat. Struct. 2 (2007), no. 2, 171--186.
+
+\bibitem{Tar55} A. Tarski. A lattice-theoretical fixpoint theorem and its applications. Pacific J. Math. 5 (1955), no. 2, 285--309.
+
+\bibitem{Ros91} R. Rosen. Life Itself: A Comprehensive Inquiry into the Nature, Origin, and Fabrication of Life. Columbia Univ. Press, New York, 1991.
+
+\bibitem{HS04} W. Hordijk, M. Steel. Detecting autocatalytic, self-sustaining sets in chemical reaction systems. J. Theoret. Biol. 227 (2004), no. 4, 451--461. doi:10.1016/j.jtbi.2003.11.020.
+
+\bibitem{Lou23} D. Loutchko. An algebraic characterization of self-generating chemical reaction networks using semigroup models. J. Math. Biol. 86 (2023), no. 5, article 76. doi:10.1007/s00285-023-01899-4.
+
+\bibitem{DS07} P. Dittrich, P. Speroni di Fenizio. Chemical organisation theory. Bull. Math. Biol. 69 (2007), no. 4, 1199--1231.
+
+\bibitem{ES77} M. Eigen, P. Schuster. The hypercycle. A principle of natural self-organization. Part A: Emergence of the hypercycle. Naturwissenschaften 64 (1977), no. 11, 541--565.
+
+\bibitem{MLS09} M. Mossio, G. Longo, J. Stewart. A computable expression of closure to efficient causation. J. Theoret. Biol. 257 (2009), no. 3, 489--498.
+
+\bibitem{EY09} K. Etessami, M. Yannakakis. Recursive Markov chains, stochastic grammars, and monotone systems of nonlinear equations. J. ACM 56 (2009), no. 1, Art. 1, 66 pp.
+
+\bibitem{Law69} F. W. Lawvere. Diagonal arguments and cartesian closed categories. In: Category Theory, Homology Theory and their Applications II, Lecture Notes in Math. 92, Springer, 1969, 134--145. Reprinted in Repr. Theory Appl. Categ. 15 (2006), 1--13.
+
+\bibitem{Yan03} N. S. Yanofsky. A universal approach to self-referential paradoxes, incompleteness and fixed points. Bull. Symb. Logic 9 (2003), no. 3, 362--386.
+
+\bibitem{Rob23} D. M. Roberts. Substructural fixed-point theorems and the diagonal argument: theme and variations. Compositionality 5 (2023), no. 8.
+
+\bibitem{FTC15} B. Fallenstein, J. Taylor, P. F. Christiano. Reflective oracles: a foundation for classical game theory. arXiv:1508.04145, 2015.
+
+\bibitem{Kle38} S. C. Kleene. On notation for ordinal numbers. J. Symb. Logic 3 (1938), no. 4, 150--155.
+
+\bibitem{vN66} J. von Neumann. Theory of Self-Reproducing Automata. Edited and completed by A. W. Burks. Univ. of Illinois Press, Urbana, 1966.
+
+\bibitem{PN02} K. M. Page, M. A. Nowak. Unifying evolutionary dynamics. J. Theor. Biol. 219 (2002), no. 1, 93--98. doi:10.1006/jtbi.2002.3112.
+
+\bibitem{ZL70} A. K. Zvonkin, L. A. Levin. The complexity of finite objects and the development of the concepts of information and randomness by means of the theory of algorithms. Russian Math. Surveys 25 (1970), no. 6, 83--124.
+
+\bibitem{LMSS56} K. de Leeuw, E. F. Moore, C. E. Shannon, N. Shapiro. Computability by probabilistic machines. In: C. E. Shannon, J. McCarthy (eds.), Automata Studies, Annals of Mathematics Studies 34, Princeton Univ. Press, 1956, 183--212.
+
+\bibitem{Sol78} R. J. Solomonoff. Complexity-based induction systems: comparisons and convergence theorems. IEEE Trans. Inform. Theory 24 (1978), no. 4, 422--432.
+
+\bibitem{Hut05} M. Hutter. Universal Artificial Intelligence: Sequential Decisions Based on Algorithmic Probability. Texts in Theoretical Computer Science. Springer, Berlin, 2005.
+
+\bibitem{BD62} D. Blackwell, L. Dubins. Merging of opinions with increasing information. Ann. Math. Statist. 33 (1962), no. 3, 882--886.
+
+\bibitem{LH15} J. Leike, M. Hutter. On the computability of Solomonoff induction and knowledge-seeking. ALT 2015, Lecture Notes in Comput. Sci. 9355, 364--378. arXiv:1507.04124.
+
+\bibitem{Shalizi09} C. R. Shalizi. Dynamics of Bayesian updating with dependent data and misspecified models. Electron. J. Stat. 3 (2009), 1039--1074. arXiv:0901.1342.
+
+\bibitem{Harper09} M. Harper. The replicator equation as an inference dynamic. arXiv:0911.1763, 2009.
+
+\bibitem{McGee22} R. S. McGee, O. Kosterlitz, A. Kaznatcheev, B. Kerr, C. T. Bergstrom. The cost of information acquisition by natural selection. bioRxiv 2022.07.02.498577, 2022.
+
+\bibitem{Hal57} J. B. S. Haldane. The cost of natural selection. J. Genet. 55 (1957), no. 3, 511--524.
+
+\bibitem{Kim61} M. Kimura. Natural selection as the process of accumulating genetic information in adaptive evolution. Genet. Res. 2 (1961), 127--140.
+
+\bibitem{Leg06} S. Legg. Is there an elegant universal theory of prediction? In: Algorithmic Learning Theory (ALT 2006), Springer, 2006, 274--287. doi:10.1007/11894841\_23. arXiv:cs/0606070.
+
+\bibitem{Per24} P. Perrone. Markov categories and entropy. IEEE Trans. Inform. Theory 70 (2024), no. 3. doi:10.1109/TIT.2023.3328825. arXiv:2212.11719.
+
+\bibitem{Dat09} N. Datta. Min- and max-relative entropies and a new entanglement monotone. IEEE Trans. Inform. Theory, 2009. doi:10.1109/TIT.2009.2018325. arXiv:0803.2770.
+
+\bibitem{Par20} A. J. Parzygnat. Inverses, disintegrations, and Bayesian inversion in quantum Markov categories. arXiv:2001.08375, 2020.
+
+\bibitem{GKT07} T. J. Green, G. Karvounarakis, V. Tannen. Provenance semirings. In: Proc. 26th ACM Symposium on Principles of Database Systems (PODS 2007), ACM, 2007, 31--40. doi:10.1145/1265530.1265535.
+
+\bibitem{EK19} Z. Ésik, D. Kozen. On free $\omega$-continuous and regular ordered algebras. Log. Methods Comput. Sci. 15 (2019), no. 4, 4:1--4:16. doi:10.23638/LMCS-15(4:4)2019.
+
+\bibitem{Knu77} D. E. Knuth. A generalization of Dijkstra's algorithm. Inform. Process. Lett. 6 (1977), no. 1, 1--5. doi:10.1016/0020-0190(77)90002-3.
+
+\bibitem{Ste23} M. Steel. Interior operators and their relationship to autocatalytic networks. arXiv:2305.16714, 2023.
+
+\bibitem{HSD18} W. Hordijk, M. Steel, P. Dittrich. Autocatalytic sets and chemical organizations: modeling self-sustaining reaction networks at the origin of life. New J. Phys. 20 (2018), 015011. doi:10.1088/1367-2630/aa9fcd.
+
+\bibitem{AN72} K. B. Athreya, P. E. Ney. Branching Processes. Grundlehren der mathematischen Wissenschaften 196. Springer, Berlin, 1972.
+
+\bibitem{CH08} J. R. B. Cockett, P. J. W. Hofstra. Introduction to Turing categories. Ann. Pure Appl. Logic 156 (2008), no. 2--3, 183--209. doi:10.1016/j.apal.2008.04.005.
+
+\bibitem{Pav12} D. Pavlovic. Monoidal computer I: Basic computability by string diagrams. arXiv:1208.5205, 2012.
+
+\bibitem{BCFJS96} H. Barnum, C. M. Caves, C. A. Fuchs, R. Jozsa, B. Schumacher. Noncommuting mixed states cannot be broadcast. Phys. Rev. Lett. 76 (1996), no. 15, 2818--2821. doi:10.1103/PhysRevLett.76.2818.
+
+\bibitem{DG98} L.-M. Duan, G.-C. Guo. Probabilistic cloning and identification of linearly independent quantum states. Phys. Rev. Lett. 80 (1998), 4999--5002. doi:10.1103/PhysRevLett.80.4999.
+
+\bibitem{vEH14} T. van Erven, P. Harremoës. Rényi divergence and Kullback--Leibler divergence. IEEE Trans. Inform. Theory, 2014. doi:10.1109/TIT.2014.2320500. arXiv:1206.2459.
+
+\bibitem{Lew70} R. C. Lewontin. The units of selection. Annu. Rev. Ecol. Syst. 1 (1970), 1--18. doi:10.1146/annurev.es.01.110170.000245.
+
+\bibitem{GS09} P. Godfrey-Smith. Darwinian Populations and Natural Selection. Oxford Univ. Press, Oxford, 2009.
+
+\bibitem{Pri70} G. R. Price. Selection and covariance. Nature 227 (1970), 520--521. doi:10.1038/227520a0.
+
+\bibitem{Eig71} M. Eigen. Selforganization of matter and the evolution of biological macromolecules. Naturwissenschaften 58 (1971), no. 10, 465--523. doi:10.1007/BF00623322.
+
+\bibitem{HW98} M. Herbster, M. K. Warmuth. Tracking the best expert. Mach. Learn. 32 (1998), no. 2, 151--178. doi:10.1023/A:1007424614876.
+
+\bibitem{Hyl82} J. M. E. Hyland. The effective topos. In: A. S. Troelstra, D. van Dalen (eds.), The L. E. J. Brouwer Centenary Symposium, Studies in Logic and the Foundations of Mathematics 110, North-Holland, 1982, 165--216.
+
+\bibitem{vO08} J. van Oosten. Realizability: An Introduction to its Categorical Side. Studies in Logic and the Foundations of Mathematics 152. Elsevier, Amsterdam, 2008.
+
+\bibitem{CMT21} L. Cohen, É. Miquey, R. Tate. Evidenced frames: a unifying framework broadening realizability models. LICS 2021.
+
+\bibitem{CGKM25} L. Cohen, A. Grunfeld, D. Kirst, É. Miquey. From partial to monadic: combinatory algebra with effects. arXiv:2506.09453, 2025.
+
+\bibitem{CS26} L. Cohen, T. Samara. Evidence-tracked tape semantics for probabilistic computation. In: 11th International Conference on Formal Structures for Computation and Deduction (FSCD 2026), LIPIcs 378, Schloss Dagstuhl, 2026, 13:1--13:20. doi:10.4230/LIPIcs.FSCD.2026.13.
+
+\bibitem{MV80} H. R. Maturana, F. J. Varela. Autopoiesis and Cognition: The Realization of the Living. Boston Studies in the Philosophy of Science 42. D. Reidel, Dordrecht, 1980.
+
+\bibitem{Fri10} K. Friston. The free-energy principle: a unified brain theory? Nat. Rev. Neurosci. 11 (2010), no. 2, 127--138.
+
+\bibitem{SC01} C. R. Shalizi, J. P. Crutchfield. Computational mechanics: pattern and prediction, structure and simplicity. J. Stat. Phys. 104 (2001), 817--879.
+
+\bibitem{EV07} A. C. Ehresmann, J.-P. Vanbremeersch. Memory Evolutive Systems: Hierarchy, Emergence, Cognition. Studies in Multidisciplinarity 4. Elsevier, 2007.
+
+\end{thebibliography}
+
+\PublishersNote{}
+\end{adjustwidth}
+\end{document}
